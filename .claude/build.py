@@ -260,11 +260,7 @@ POSTCODES = [
     ("B79", "Tamworth", "tamworth"),
     ("BN7", "East Sussex", "east-sussex"),
     ("SW11", "South London", "south-london"),
-    ("SE1", "South London", "south-london"),
     ("CR0", "South London", "slp-retrofit"),
-    ("KT1", "South London", "slp-retrofit"),
-    ("SW19", "South London", "slp-retrofit"),
-    ("SM1", "South London", "slp-retrofit"),
 ]
 
 UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path.txt")).read()
@@ -381,7 +377,7 @@ p.append(f"""        </ol>
 <section class="section tint work" id="work">
   <div class="wrap">
     <p class="label reveal">Our work</p>
-    <h2 class="reveal">What we've launched in places like yours</h2>
+    <h2 class="reveal">Where we've delivered growth so far</h2>
     <p class="section-intro reveal">Business support, skills and community engagement work best together. Here is some of what we have delivered across the UK.</p>
     <div class="filters reveal" role="group" aria-label="Filter case studies">
       <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
