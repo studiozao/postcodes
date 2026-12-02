@@ -265,13 +265,31 @@ p.append(f"""<main id="main">
     <h2 class="reveal">What we do</h2>
     <p class="section-intro reveal">What could growth look like in your area?</p>
 """)
-p.append('    <div class="strand-grid">\n')
-for i, s in enumerate(STRANDS, 1):
-    p.append(f"""      <div class="strand-head reveal" id="{s['id']}">
-        <p class="num">0{i}</p>
-        <h3>{t(s['name']).replace('co-design', '<span class="nowrap">co-design</span>')}</h3>
-        <p>{t(s['intro'])}</p>
+VENN = """<svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Business support, skills and community engagement overlap in one place">
+          <circle class="c c1" cx="140" cy="140" r="112"/>
+          <circle class="c c2" cx="260" cy="140" r="112"/>
+          <circle class="c c3" cx="200" cy="244" r="112"/>
+          <text class="n n1" x="98" y="118">01</text>
+          <text class="n n2" x="302" y="118">02</text>
+          <text class="n n3" x="200" y="318">03</text>
+          <text class="mid" x="200" y="182">One place</text>
+        </svg>"""
+p.append(f"""    <div class="offer">
+      <div class="venn-wrap reveal">
+        {VENN}
       </div>
+      <ol class="strand-list">
+""")
+for i, s in enumerate(STRANDS, 1):
+    p.append(f"""        <li class="strand-item s{i} reveal" id="{s['id']}">
+          <span class="dot" aria-hidden="true">0{i}</span>
+          <div>
+            <h3>{t(s['name']).replace('co-design', '<span class="nowrap">co-design</span>')}</h3>
+            <p>{t(s['intro'])}</p>
+          </div>
+        </li>
+""")
+p.append("""      </ol>
 """)
 p.append(f"""    </div>
   </div>
