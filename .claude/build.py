@@ -128,6 +128,12 @@ WORK = [
      "did": "[what the programme delivered]",
      "outcome": "[outcome, with a figure if confirmed]",
      "quote": "[quote, pending consent]"},
+    {"id": "east-sussex", "tag": "Business support", "place": "East Sussex", "title": "Create East Sussex",
+     "challenge": "[one line on the challenge for creative businesses in East Sussex]",
+     "did": "We run free, practical sessions for creative businesses across East Sussex, where owners work through real challenges such as pricing, marketing and growth, and leave with a plan for the next 30 days.",
+     "outcome": "[outcome, with a figure if confirmed]",
+     "funded": "[funder, confirm]",
+     "link": ("See the programme →", "https://create-east-sussex.studiozao.com/")},
     {"id": "south-london", "tag": "Skills and employment", "place": "South London", "title": "Next Steps Studios",
      "challenge": "Many recent graduates in South London were unsure what to do next.",
      "did": "A free, three week, in-person programme at Clapham Junction in summer 2026. Teams built and tested ideas on real briefs from Peabody, Unilever and EY Foundation, used AI throughout, and pitched at a live showcase.",
@@ -158,6 +164,8 @@ WORK = [
 def work_card(c):
     hidden = ' data-hidden="true"' if c.get("hidden") else ""
     extra = ""
+    if c.get("funded"):
+        extra += f'\n    <p class="supported"><span>Funded by</span> {t(c["funded"])}</p>'
     if c.get("supported"):
         extra += f'\n    <p class="supported"><span>Supported by</span> {t(c["supported"])}</p>'
     if c.get("quote"):
@@ -185,6 +193,7 @@ def work_card(c):
 PLACES = [
     ("Torbay", "torbay"),
     ("Tamworth", "tamworth"),
+    ("East Sussex", "east-sussex"),
     ("Tower Hamlets", None),
     ("South London", "south-london"),
 ]
@@ -197,17 +206,29 @@ def place_item(name, anchor):
             f'<span>{name}</span></li>')
 
 # ---------- index ----------
-# Postcode tiles in the hero: (outward code, place). Decorative.
-POSTCODES = [("TQ1", "Torbay"), ("B79", "Tamworth"), ("E14", "Tower Hamlets"), ("SW11", "South London")]
+# ---- POSTCODE TILES (hero): add more here later, e.g. ("E1", "Tower Hamlets", "tower-hamlets") ----
+# (postcode district, place shown under it, case study anchor)
+POSTCODES = [
+    ("TQ1", "Torbay", "torbay"),
+    ("TQ5", "Torbay", "torbay"),
+    ("B79", "Tamworth", "tamworth"),
+    ("BN7", "East Sussex", "east-sussex"),
+    ("SW11", "South London", "south-london"),
+    ("SE1", "South London", "south-london"),
+    ("CR0", "South London", "slp-retrofit"),
+    ("KT1", "South London", "slp-retrofit"),
+    ("SW19", "South London", "slp-retrofit"),
+    ("SM1", "South London", "slp-retrofit"),
+]
 
 UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path.txt")).read()
 
 # Map dots: (label, anchor or None, x, y, label x, label y, text anchor)
 MAP_DOTS = [
     ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
-    ("Tower Hamlets", None, 246.1, 398.2, 300, 372, "start"),
-    ("South London", "south-london", 241.8, 401.3, 300, 428, "start"),
-    ("Torbay", "torbay", 140.0, 453.5, 154, 470, "start"),
+    ("South London", "south-london", 241.8, 401.3, 300, 390, "start"),
+    ("East Sussex", "east-sussex", 247.3, 431.9, 300, 452, "start"),
+    ("Torbay", "torbay", 140.0, 453.5, 154, 474, "start"),
 ]
 
 
@@ -241,8 +262,9 @@ p = [head("Place-based growth | Studio Zao",
           "We help councils and strategic authorities design and launch business support, skills and community programmes, on the ground and accelerated by AI.", ""),
      header("")]
 
-tiles = "".join(f'<li class="tile t{i}"><span class="code">{c}</span><span class="pl">{n}</span></li>'
-                for i, (c, n) in enumerate(POSTCODES))
+tiles = "".join(f'<li class="tile t{i}"><a href="#{a}" aria-label="{c}, {n}: see our work">'
+                f'<span class="code">{c}</span><span class="pl">{n}</span></a></li>'
+                for i, (c, n, a) in enumerate(POSTCODES))
 
 p.append(f"""<main id="main">
 <section class="hero">
@@ -253,13 +275,13 @@ p.append(f"""<main id="main">
       <div class="hero-copy">
         <h1 class="hero-sub">What could growth look like <span class="accent">in your area?</span></h1>
         <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design business support, skills and community engagement together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
-        <p class="tagline">Growth in any postcode.</p>
+        <p class="tagline">Prosperity in every postcode.</p>
         <div class="actions">
           <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
           <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
         </div>
       </div>
-      <ul class="tiles" aria-hidden="true">{tiles}</ul>
+      <ul class="tiles" aria-label="Postcodes where we have delivered work">{tiles}</ul>
     </div>
   </div>
 </section>

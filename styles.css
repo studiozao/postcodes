@@ -342,34 +342,37 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 @keyframes nudge { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(4px); } }
 
 /* Hero: copy left, postcode tiles right */
-.hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: center; }
-.tiles { list-style: none; margin: 0; padding: 0; position: relative; height: 340px; }
-.tile {
-  position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-  background: var(--white); border: 1.5px solid var(--ink); border-radius: 10px; padding: 14px 18px 12px;
+.hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+.tiles { list-style: none; margin: 36px 0 0; padding: 0 0 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
+.tile { --r: 0deg; --y: 0px; transform: translateY(var(--y)) rotate(var(--r)); animation: drift 7s ease-in-out infinite; }
+.tile:nth-child(even) { --y: 36px; }
+.tile:nth-child(5n+1) { --r: -3deg; animation-delay: 0s; }
+.tile:nth-child(5n+2) { --r: 2deg; animation-delay: -1.4s; }
+.tile:nth-child(5n+3) { --r: 1deg; animation-delay: -2.8s; }
+.tile:nth-child(5n+4) { --r: -2deg; animation-delay: -4.2s; }
+.tile:nth-child(5n+5) { --r: 3deg; animation-delay: -5.6s; }
+.tile a {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-decoration: none;
+  background: var(--white); border: 1.5px solid var(--ink); border-radius: 10px; padding: 10px 14px 9px;
   box-shadow: 0 14px 30px -22px rgba(15,15,15,.5);
-  transition: background .4s, color .4s, border-color .4s;
-  animation: drift 7s ease-in-out infinite;
+  transition: background .4s, border-color .4s, box-shadow .2s;
 }
-.tile .code { font: 800 2.4rem/1 var(--display); letter-spacing: .02em; color: var(--ink); transition: color .4s; }
-.tile .pl { font: 700 .68rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); transition: color .4s; }
-.tile.on { background: var(--red); border-color: var(--red); }
-.tile.on .code, .tile.on .pl { color: #fff; }
-.t0 { top: 0; left: 24px; --r: -4deg; animation-delay: 0s; }
-.t1 { top: 40px; right: 0; --r: 3deg; animation-delay: -1.8s; }
-.t2 { top: 170px; left: 0; --r: 2deg; animation-delay: -3.5s; }
-.t3 { top: 210px; right: 30px; --r: -3deg; animation-delay: -5.2s; }
-.tile { transform: rotate(var(--r)); }
+.tile .code { font: 800 1.75rem/1 var(--display); letter-spacing: .02em; color: var(--ink); transition: color .4s; }
+.tile .pl { font: 700 .62rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); transition: color .4s; }
+.tile.on a, .tile a:hover, .tile a:focus-visible { background: var(--red); border-color: var(--red); }
+.tile.on .code, .tile.on .pl, .tile a:hover .code, .tile a:hover .pl, .tile a:focus-visible .code, .tile a:focus-visible .pl { color: #fff; }
+.tile a:hover { box-shadow: 0 18px 30px -18px rgba(228,37,68,.6); }
 @keyframes drift {
-  0%, 100% { transform: rotate(var(--r)) translateY(0); }
-  50% { transform: rotate(calc(var(--r) * -0.5)) translateY(-10px); }
+  0%, 100% { transform: translateY(var(--y)) rotate(var(--r)); }
+  50% { transform: translateY(calc(var(--y) - 8px)) rotate(calc(var(--r) * -0.5)); }
 }
 @media (max-width: 1000px) {
   .hero-body { grid-template-columns: 1fr; gap: 32px; }
-  .tiles { height: auto; display: flex; flex-wrap: wrap; gap: 10px; }
-  .tile { position: static; padding: 10px 12px 9px; animation: none; transform: none; }
-  .tile .code { font-size: 1.4rem; }
-  .tile .pl { font-size: .6rem; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
+  .tile { animation: none; transform: none; --y: 0px; }
+  .tile a { padding: 8px 10px 7px; }
+  .tile .code { font-size: 1.15rem; }
+  .tile .pl { font-size: .55rem; }
 }
 
 /* Who we are: line, map */
@@ -424,3 +427,5 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
   .nudge, .tile, .venn-wrap.in .mid, .uk-map .on .pulse { animation: none; }
   .btn:hover, .work-card:hover { transform: none; }
 }
+/* Hold the tiles still while someone is pointing at them */
+.tiles:hover .tile, .tiles:focus-within .tile { animation-play-state: paused; }
