@@ -71,6 +71,12 @@ h1, h2, h3, h4 {
   overflow-wrap: anywhere;
 }
 
+/* Top banner (one line on desktop, wraps on mobile) */
+.banner { background: var(--ink); color: #fff; text-align: center; padding: 11px 16px; font-size: .85rem; font-weight: 500; letter-spacing: .02em; }
+.banner p { margin: 0; }
+.banner a { color: #fff; font-weight: 700; white-space: nowrap; text-underline-offset: 3px; }
+.banner a:hover { color: #fff; text-decoration-color: var(--red); }
+
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 200;
@@ -80,6 +86,9 @@ h1, h2, h3, h4 {
 }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.75rem; gap: 16px; }
 .brand img { height: 35px; width: auto; }
+.brand-group { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-label { font-size: .8rem; font-weight: 500; color: var(--ink-3); padding-left: 14px; border-left: 1px solid var(--line-strong); line-height: 1.3; }
+@media (max-width: 600px) { .brand-group { flex-direction: column; align-items: flex-start; gap: 4px; } .brand-label { padding-left: 0; border-left: 0; font-size: .7rem; white-space: nowrap; } .brand img { height: 28px; } }
 nav { display: flex; align-items: center; gap: 32px; }
 nav a {
   color: var(--ink); text-decoration: none; font-weight: 700;
@@ -96,7 +105,7 @@ nav a:hover { color: var(--red); }
   letter-spacing: 0; text-transform: none;
 }
 .btn:hover { background: var(--red-hover); border-color: var(--red-hover); color: #fff; }
-nav .btn { font-size: 0.9rem; padding: 9px 20px; color: #fff; letter-spacing: 0; text-transform: none; }
+nav .btn { white-space: nowrap; font-size: 0.9rem; padding: 9px 20px; color: #fff; letter-spacing: 0; text-transform: none; }
 nav .btn:hover { color: #fff; }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -114,8 +123,9 @@ nav .btn:hover { color: #fff; }
   padding: 12px 14px;
 }
 .label a { color: #fff; text-decoration: none; }
-h1 { font-size: clamp(3rem, 9vw, 8rem); max-width: 13ch; font-weight: 700; }
-.lede { font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); max-width: 56ch; color: var(--ink-2); margin: 32px 0 0; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 18ch; font-weight: 700; }
+.lede { font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); max-width: 60ch; color: var(--ink-2); margin: 32px 0 0; }
+.tagline { margin: 28px 0 0; font-weight: 700; font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); color: var(--ink); }
 .hero-case { padding: 88px 0 56px; }
 .hero-case h1 { font-size: clamp(2.4rem, 5.5vw, 4.5rem); max-width: 18ch; }
 

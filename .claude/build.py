@@ -7,6 +7,23 @@ from urllib.parse import quote as _q
 BOOK = "mailto:chris@studiozao.com?subject=" + _q("Local economic prosperity: 30-minute conversation")
 CONNECT = "mailto:marketing@studiozao.com?subject=" + _q("Next Connect")
 EMAIL = "marketing@studiozao.com"
+
+# ---- BANNER: the one place to change the top-of-page banner ----
+# After 15 December, swap these for the next Connect. Set BANNER_TEXT to ""
+# to hide the banner on every page.
+BANNER_TEXT = "Join us on 15 December for IMPACT Tamworth: reflections on place-based growth."
+BANNER_LINK_TEXT = "Register →"
+BANNER_URL = "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections"
+
+# ---- HERO LINKS ----
+# Chris's 30-minute Calendly. "#" until he sets it up.
+CHRIS_CALENDLY_URL = "#"
+EVENT_URL = BANNER_URL
+
+
+def ext_attrs(url):
+    """Open real links in a new tab; leave the '#' placeholder alone."""
+    return '' if url == "#" else ' target="_blank" rel="noopener noreferrer"'
 os.makedirs(os.path.join(OUT, "case-studies"), exist_ok=True)
 
 
@@ -40,10 +57,22 @@ def head(title, desc, root):
 """
 
 
+def banner():
+    if not BANNER_TEXT:
+        return ""
+    return f"""<div class="banner">
+  <p>{html.escape(BANNER_TEXT)} <a href="{BANNER_URL}"{ext_attrs(BANNER_URL)}>{html.escape(BANNER_LINK_TEXT)}</a></p>
+</div>
+"""
+
+
 def header(root):
-    return f"""<header class="site-header">
+    return banner() + f"""<header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="{root}index.html"><img src="{root}assets/studiozao-logo.png" alt="Studio Zao" width="113" height="35"></a>
+    <div class="brand-group">
+      <a class="brand" href="https://studiozao.com" aria-label="Studio Zao home"><img src="{root}assets/studiozao-logo.png" alt="Studio Zao" width="113" height="35"></a>
+      <span class="brand-label">A Studio Zao service · Place-based growth</span>
+    </div>
     <nav aria-label="Main">
       <a href="{root}index.html#how">How we work</a>
       <a href="{root}index.html#what">What we do</a>
@@ -165,19 +194,20 @@ HOW = [
 PLACES = ["Torbay", "Tamworth", "Tower Hamlets", "East Sussex", "South London"]
 
 # ---------- index ----------
-p = [head("Local economic prosperity | Studio Zao",
-          "Studio Zao helps councils and strategic authorities design and deliver business support, skills and community programmes that work on the ground.", ""),
+p = [head("Place-based growth | Studio Zao",
+          "We help councils and strategic authorities design and launch business support, skills and community programmes, on the ground and accelerated by AI.", ""),
      header("")]
 
 p.append(f"""<main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="label">Local economic prosperity</p>
-    <h1>Growth in any postcode.</h1>
-    <p class="lede">We help councils and strategic authorities design and deliver business support, skills and community programmes that work on the ground. We take them from brief to launch, and we use AI to move faster.</p>
+    <p class="label">Place-based growth</p>
+    <h1>What could growth look like in your area?</h1>
+    <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design business support, skills and community engagement together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
+    <p class="tagline">Growth in any postcode.</p>
     <div class="actions">
-      <a class="btn" href="{BOOK}">Book a conversation</a>
-      <a class="btn btn-ghost" href="{CONNECT}">Ask about our next Connect</a>
+      <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
+      <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
     </div>
   </div>
 </section>
