@@ -4,8 +4,8 @@ import html, re, os, sys
 
 OUT = sys.argv[1]
 from urllib.parse import quote as _q
-BOOK = "mailto:chris@studiozao.com?subject=" + _q("Local economic prosperity: 30-minute conversation")
-CONNECT = "mailto:marketing@studiozao.com?subject=" + _q("Next Connect")
+CONNECT_INVITE = "mailto:chris@studiozao.com?subject=Connect%20invite"
+CHRIS_EMAIL = "chris@studiozao.com"
 EMAIL = "marketing@studiozao.com"
 
 # ---- BANNER: the one place to change the top-of-page banner ----
@@ -56,11 +56,19 @@ def head(title, desc, root):
 """
 
 
+def nudge(label):
+    """Wrap a trailing arrow so it can nudge gently."""
+    label = html.escape(label)
+    if label.endswith("→"):
+        return label[:-1] + '<span class="nudge" aria-hidden="true">→</span>'
+    return label
+
+
 def banner():
     if not BANNER_TEXT:
         return ""
     return f"""<div class="banner">
-  <p>{html.escape(BANNER_TEXT)} <a href="{BANNER_URL}"{ext_attrs(BANNER_URL)}>{html.escape(BANNER_LINK_TEXT)}</a></p>
+  <p>{html.escape(BANNER_TEXT)} <a href="{BANNER_URL}"{ext_attrs(BANNER_URL)}>{nudge(BANNER_LINK_TEXT)}</a></p>
 </div>
 """
 
@@ -73,10 +81,9 @@ def header(root):
       <span class="brand-label">A Studio Zao service · Place-based growth</span>
     </div>
     <nav aria-label="Main">
-      <a href="{root}index.html#how">How we work</a>
-      <a href="{root}index.html#what">What we do</a>
-      <a href="{root}index.html#value">Social value</a>
-      <a class="btn btn-small" href="{root}index.html#contact">Get in touch</a>
+      <a href="#how">How we work</a>
+      <a href="#work">Our work</a>
+      <a class="btn btn-small" href="#contact">Get in touch</a>
     </nav>
   </div>
 </header>
@@ -92,13 +99,7 @@ def footer():
     <p>Looking for Next Steps Studios? Visit <a href="https://nss.studiozao.com">nss.studiozao.com</a></p>
   </div>
 </footer>
-<script>
-(function(){{
-  if(!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}})}},{{rootMargin:'0px 0px -8% 0px'}});
-  document.querySelectorAll('.reveal').forEach(function(el){{io.observe(el)}});
-}})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
 """
@@ -106,11 +107,11 @@ def footer():
 
 STRANDS = [
     {"id": "business", "name": "Business support",
-     "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses."},
+     "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses. Growing businesses create jobs for people leaving skills programmes."},
     {"id": "skills", "name": "Employment, skills and jobs",
-     "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work."},
+     "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work. Some participants go on to start businesses of their own."},
     {"id": "community", "name": "Community engagement and co-design",
-     "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind."},
+     "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind. It shows which support people will actually use."},
 ]
 
 # ---- OUR WORK: the six case study cards, in page order ----
@@ -180,15 +181,6 @@ def work_card(c):
   </article>"""
 
 
-HOW = [
-    ("Business-led", "We start from what local businesses and residents need, then design the programme around them."),
-    ("Local and in person", "Our team is on the ground in the places we work, running sessions and mentoring people directly."),
-    ("Co-designed", "Residents, businesses and partners shape the programme with us from the start."),
-    ("Adaptable", "We test, learn and adjust while a programme runs."),
-    ("AI to make things happen", "We use AI in our own delivery, and help businesses and teams put it to practical use."),
-    ("Accessible", "We design for people who don't usually take part."),
-]
-
 # "See our work in" strip. Anchor None = plain text (no case study content yet).
 PLACES = [
     ("Torbay", "torbay"),
@@ -205,30 +197,82 @@ def place_item(name, anchor):
             f'<span>{name}</span></li>')
 
 # ---------- index ----------
+# Postcode tiles in the hero: (outward code, place). Decorative.
+POSTCODES = [("TQ1", "Torbay"), ("B79", "Tamworth"), ("E14", "Tower Hamlets"), ("SW11", "South London")]
+
+UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path.txt")).read()
+
+# Map dots: (label, anchor or None, x, y, label x, label y, text anchor)
+MAP_DOTS = [
+    ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
+    ("Tower Hamlets", None, 246.1, 398.2, 300, 372, "start"),
+    ("South London", "south-london", 241.8, 401.3, 300, 428, "start"),
+    ("Torbay", "torbay", 140.0, 453.5, 154, 470, "start"),
+]
+
+
+def map_dot(i, label, anchor, x, y, lx, ly, ta):
+    leader = ""
+    if abs(lx - x) > 30:
+        leader = f'<path class="leader" d="M{x} {y} L{lx - 6} {ly - 4}"/>'
+    inner = (f'{leader}<circle class="pulse" cx="{x}" cy="{y}" r="6"/>'
+             f'<circle class="dot" cx="{x}" cy="{y}" r="6"/>'
+             f'<text x="{lx}" y="{ly}" text-anchor="{ta}">{label}</text>')
+    if anchor:
+        return f'<a class="map-dot" data-i="{i}" href="#{anchor}" aria-label="{label}: see the case study">{inner}</a>'
+    return f'<g class="map-dot is-plain" data-i="{i}">{inner}</g>'
+
+
+UK_MAP = (f'<svg class="uk-map" viewBox="-6 0 420 482" role="img" aria-label="Map of the UK showing where we have worked">'
+          f'<path class="uk" d="{UK_PATH}"/>'
+          + "".join(map_dot(i, *d) for i, d in enumerate(MAP_DOTS)) + '</svg>')
+
+VENN = """<svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Business support, skills and community engagement overlap in your area">
+          <circle class="c c1" data-s="1" cx="140" cy="140" r="112"/>
+          <circle class="c c2" data-s="2" cx="260" cy="140" r="112"/>
+          <circle class="c c3" data-s="3" cx="200" cy="244" r="112"/>
+          <text class="n n1" x="98" y="118">01</text>
+          <text class="n n2" x="302" y="118">02</text>
+          <text class="n n3" x="200" y="318">03</text>
+          <text class="mid" x="200" y="184">Your area</text>
+        </svg>"""
+
 p = [head("Place-based growth | Studio Zao",
           "We help councils and strategic authorities design and launch business support, skills and community programmes, on the ground and accelerated by AI.", ""),
      header("")]
+
+tiles = "".join(f'<li class="tile t{i}"><span class="code">{c}</span><span class="pl">{n}</span></li>'
+                for i, (c, n) in enumerate(POSTCODES))
 
 p.append(f"""<main id="main">
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow-line">A Studio Zao service</p>
     <p class="hero-title">Place-based growth</p>
-    <h1 class="hero-sub">What could growth look like <span class="accent">in your area?</span></h1>
-    <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design business support, skills and community engagement together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
-    <p class="tagline">Place-Based Growth: Prosperity in Every Postcode</p>
-    <div class="actions">
-      <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
-      <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
+    <div class="hero-body">
+      <div class="hero-copy">
+        <h1 class="hero-sub">What could growth look like <span class="accent">in your area?</span></h1>
+        <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design business support, skills and community engagement together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
+        <p class="tagline">Growth in any postcode.</p>
+        <div class="actions">
+          <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
+          <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
+        </div>
+      </div>
+      <ul class="tiles" aria-hidden="true">{tiles}</ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="who">
+<section class="section tint" id="who">
   <div class="wrap split">
-    <h2 class="eyebrow reveal">Who we are</h2>
+    <div class="who-side">
+      <h2 class="eyebrow reveal">Who we are</h2>
+      <div class="map-wrap reveal">{UK_MAP}</div>
+    </div>
     <div class="reveal">
       <p class="big">Studio Zao is an entrepreneurial, delivery-led London studio. We propose what others don't, then we deliver it. We take ideas from first brief to launch, and we stay on the ground until they work. Councils and partners, including the South London Partnership and the Mayor of London, work with us to design and run programmes with local businesses and residents.</p>
+      <p class="who-line">Place-based growth starts with the place: its businesses, its residents and what they need next.</p>
       <div class="work-in">
         <p class="work-in-label">See our work in:</p>
         <ul class="places">{''.join(place_item(n, a) for n, a in PLACES)}</ul>
@@ -237,69 +281,38 @@ p.append(f"""<main id="main">
   </div>
 </section>
 
-<section class="section tint" id="how">
+<section class="section" id="how">
   <div class="wrap">
-    <h2 class="reveal">How we work</h2>
-    <ol class="how">
-      {''.join(f'<li class="reveal"><h3>{t(a)}</h3><p>{t(b)}</p></li>' for a, b in HOW)}
-    </ol>
-  </div>
-</section>
-
-<section class="section" id="why">
-  <div class="wrap split">
-    <h2 class="reveal">Why the three strands belong together</h2>
-    <div class="reveal">
-      <p class="big">Councils often fund business support, skills and community engagement from separate budgets and teams. Residents and businesses experience them as one place.</p>
-      <ul class="links">
-        <li><span class="from">Skills</span><span class="arrow" aria-hidden="true">&rarr;</span><span>A skills programme can produce new founders.</span></li>
-        <li><span class="from">Community</span><span class="arrow" aria-hidden="true">&rarr;</span><span>Community engagement shows which support people will actually use.</span></li>
-        <li><span class="from">Business</span><span class="arrow" aria-hidden="true">&rarr;</span><span>Business support creates the jobs that skills programmes prepare people for.</span></li>
-      </ul>
-      <p>We work across all three, so whichever strand you start with, we design it to connect to the others.</p>
+    <p class="label reveal">How we work</p>
+    <h2 class="reveal">Residents see one place. So do we.</h2>
+    <p class="section-intro reveal">Councils often fund business support, skills and community engagement separately. Residents experience them as one place, so we design each strand to strengthen the others.</p>
+    <div class="offer">
+      <div class="venn-wrap reveal">
+        {VENN}
+      </div>
+      <div>
+        <ol class="strand-list">
+""")
+for i, s in enumerate(STRANDS, 1):
+    p.append(f"""          <li class="strand-item s{i} reveal" id="{s['id']}" data-s="{i}" tabindex="0">
+            <span class="dot" aria-hidden="true">0{i}</span>
+            <div>
+              <h3>{t(s['name']).replace('co-design', '<span class="nowrap">co-design</span>')}</h3>
+              <p>{t(s['intro'])}</p>
+            </div>
+          </li>
+""")
+p.append(f"""        </ol>
+        <p class="closing reveal">Whichever strand you start with, we design it to connect to the others.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section tint" id="what">
-  <div class="wrap">
-    <h2 class="reveal">What we do</h2>
-    <p class="section-intro reveal">What could growth look like in your area?</p>
-""")
-VENN = """<svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Business support, skills and community engagement overlap in your area">
-          <circle class="c c1" cx="140" cy="140" r="112"/>
-          <circle class="c c2" cx="260" cy="140" r="112"/>
-          <circle class="c c3" cx="200" cy="244" r="112"/>
-          <text class="n n1" x="98" y="118">01</text>
-          <text class="n n2" x="302" y="118">02</text>
-          <text class="n n3" x="200" y="318">03</text>
-          <text class="mid" x="200" y="184">Your area</text>
-        </svg>"""
-p.append(f"""    <div class="offer">
-      <div class="venn-wrap reveal">
-        {VENN}
-      </div>
-      <ol class="strand-list">
-""")
-for i, s in enumerate(STRANDS, 1):
-    p.append(f"""        <li class="strand-item s{i} reveal" id="{s['id']}">
-          <span class="dot" aria-hidden="true">0{i}</span>
-          <div>
-            <h3>{t(s['name']).replace('co-design', '<span class="nowrap">co-design</span>')}</h3>
-            <p>{t(s['intro'])}</p>
-          </div>
-        </li>
-""")
-p.append("""      </ol>
-""")
-p.append(f"""    </div>
-  </div>
-</section>
-
 <!-- DRAFT: placeholders must be filled or the card hidden before launch -->
-<section class="section work" id="work">
+<section class="section tint work" id="work">
   <div class="wrap">
-    <p class="label reveal"><span class="label-num">04</span> Our work</p>
+    <p class="label reveal">Our work</p>
     <h2 class="reveal">What we've launched in places like yours</h2>
     <p class="section-intro reveal">Business support, skills and community engagement work best together. Here is some of what we have delivered across the UK.</p>
     <div class="work-grid">
@@ -308,25 +321,16 @@ p.append(f"""    </div>
   </div>
 </section>
 
-<section class="section" id="value">
-  <div class="wrap split">
-    <h2 class="reveal">What our work leaves behind</h2>
-    <div class="reveal">
-      <p class="big">Our programmes leave more in a place than the contract asks for: community-led projects, new local networks, and people taking part who usually don't.</p>
-      <p>{t('[One or two examples from Torbay or Tamworth, with a figure if we have one.]')}</p>
-    </div>
-  </div>
-</section>
-
 <section class="cta" id="contact">
   <div class="wrap">
     <h2>Let's talk about your area</h2>
-    <p class="lede">Tell us what you want to change locally. We will tell you honestly whether we can help, and what has worked elsewhere.</p>
+    <p class="lede">Tell us what you want to change in your area. We'll tell you honestly whether we can help, and what has worked elsewhere.</p>
     <div class="actions">
-      <a class="btn btn-light" href="{BOOK}">Book a 30-minute conversation</a>
-      <a class="btn btn-ghost-light" href="{CONNECT}">Ask about our next Connect</a>
+      <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
+      <a class="btn btn-ghost-light" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
     </div>
-    <p class="small">Connects are small, invite-only roundtables for council and partnership leads, each on one topic.</p>
+    <p class="email-line">Or email Chris Baker, Director: <a href="mailto:{CHRIS_EMAIL}">{CHRIS_EMAIL}</a></p>
+    <p class="small">Connects are small, invite-only roundtables for council and partnership leads, each on one topic. A new monthly series starts in January.</p>
   </div>
 </section>
 </main>
