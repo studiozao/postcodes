@@ -14,6 +14,22 @@ BANNER_TEXT = "Join us on 15 December for IMPACT Tamworth: reflections on place-
 BANNER_LINK_TEXT = "Register →"
 BANNER_URL = "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections"
 
+# ---- CONNECTS: the one place to update the events section ----
+# Times are UK time. The countdown and the hero "Next" chip switch off by themselves after NEXT_END.
+NEXT_CONNECT = {
+    "day": "15", "month": "Dec", "weekday": "Tue",
+    "when": "12:00 to 13:00 UK time · Online",
+    "start": "2026-12-15T12:00:00Z", "end": "2026-12-15T13:00:00Z",
+    "title": "Introducing Place-Based Growth: Prosperity in Every Postcode",
+    "blurb": "A fireside chat with Klaudia Wheeldon, Economic Development Officer at Tamworth Borough Council, on IMPACT Tamworth, and a first look at Place-Based Growth for 2027.",
+    "url": "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections",
+    "chip": "Next: 15 December",
+}
+LATER_CONNECTS = {
+    "title": "Connects: January to March 2027",
+    "blurb": "A new monthly series. Dates and topics coming soon.",
+}
+
 # ---- HERO LINKS ----
 # Chris's 30-minute Calendly. "#" until he sets it up.
 CHRIS_CALENDLY_URL = "mailto:marketing@studiozao.com?subject=30-minute%20call"  # swap for a Calendly link later
@@ -82,6 +98,7 @@ def header(root):
     <nav aria-label="Main">
       <a href="#how">How we work</a>
       <a href="#work">Our work</a>
+      <a href="#connects">Connects</a>
       <a class="btn btn-small" href="#contact">Get in touch</a>
     </nav>
   </div>
@@ -91,11 +108,34 @@ def header(root):
 
 def footer():
     return f"""<footer class="site-footer">
-  <div class="wrap foot">
-    <p><strong>Studio Zao</strong>, London</p>
-    <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-    <p><a href="https://studiozao.com">studiozao.com</a></p>
-    <p>Looking for Next Steps Studios? Visit <a href="https://nss.studiozao.com">nss.studiozao.com</a></p>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a href="https://studiozao.com" aria-label="Studio Zao home"><img src="assets/studiozao-logo.png" alt="Studio Zao" width="113" height="35"></a>
+      <p>Place-based growth</p>
+      <p class="foot-tag">Prosperity in every postcode.</p>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">This page</p>
+      <a href="#how">How we work</a>
+      <a href="#work">Our work</a>
+      <a href="#connects">Connects</a>
+      <a href="#contact">Get in touch</a>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Contact</p>
+      <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <p>Studio Zao, London</p>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">More from Studio Zao</p>
+      <a href="https://studiozao.com">studiozao.com</a>
+      <a href="https://nss.studiozao.com">Next Steps Studios</a>
+      <a href="https://create-east-sussex.studiozao.com/">Create East Sussex</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© 2026 Studio Zao</p>
+    <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
@@ -277,6 +317,7 @@ p.append(f"""<main id="main">
         <h1 class="hero-sub">What could growth look like <span class="accent">in your area?</span></h1>
         <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design business support, skills and community engagement together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
         <p class="tagline">Prosperity in every postcode.</p>
+        <a class="connect-chip" href="#connects" data-end="{NEXT_CONNECT['end']}"><span class="live" aria-hidden="true"></span>Connects<span class="chip-next"> · {NEXT_CONNECT['chip']}</span><span class="chip-arrow" aria-hidden="true">↓</span></a>
         <div class="actions">
           <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
           <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
@@ -344,6 +385,43 @@ p.append(f"""        </ol>
   </div>
 </section>
 
+<section class="section connects" id="connects">
+  <div class="wrap">
+    <p class="label reveal">Connects</p>
+    <h2 class="reveal">Peer-led sessions on local growth</h2>
+    <p class="section-intro reveal">Connects are relaxed, peer-led online sessions for people working in economic development, business support and local growth. Share what is working, hear from councils and partners, and connect with others in this space.</p>
+    <div class="tickets">
+      <article class="ticket reveal" data-start="{NEXT_CONNECT['start']}" data-end="{NEXT_CONNECT['end']}">
+        <div class="stub">
+          <span class="wd">{NEXT_CONNECT['weekday']}</span>
+          <span class="dd">{NEXT_CONNECT['day']}</span>
+          <span class="mm">{NEXT_CONNECT['month']}</span>
+        </div>
+        <div class="tbody">
+          <p class="countdown" hidden><span class="live" aria-hidden="true"></span><span class="cd-text"></span></p>
+          <h3>{html.escape(NEXT_CONNECT['title'])}</h3>
+          <p class="when">{html.escape(NEXT_CONNECT['when'])}</p>
+          <p>{html.escape(NEXT_CONNECT['blurb'])}</p>
+          <a class="btn" href="{NEXT_CONNECT['url']}" target="_blank" rel="noopener noreferrer">Register <span class="nudge" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="ticket ticket-soon reveal">
+        <div class="stub">
+          <span class="wd">2027</span>
+          <span class="dd">Jan</span>
+          <span class="mm">to Mar</span>
+        </div>
+        <div class="tbody">
+          <span class="stamp" aria-hidden="true">Coming soon</span>
+          <h3>{html.escape(LATER_CONNECTS['title'])}</h3>
+          <p>{html.escape(LATER_CONNECTS['blurb'])}</p>
+          <a class="btn btn-ghost" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="contact">
   <div class="wrap">
     <h2>Let's talk about your area</h2>
@@ -352,7 +430,6 @@ p.append(f"""        </ol>
       <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
       <a class="btn btn-ghost-light" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
     </div>
-    <p class="small">Connects are small, invite-only roundtables for council and partnership leads, each on one topic. A new monthly series starts in January.</p>
   </div>
 </section>
 </main>

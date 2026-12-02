@@ -87,3 +87,27 @@
     });
   });
 })();
+
+/* Connects: live countdown to the next session; hides itself once it has happened */
+(function () {
+  var now = new Date();
+  var ukDay = function (d) { return d.toLocaleDateString('en-GB', { timeZone: 'Europe/London' }); };
+  var chip = document.querySelector('.connect-chip');
+  if (chip && now > new Date(chip.getAttribute('data-end'))) {
+    var next = chip.querySelector('.chip-next'); if (next) next.remove();
+  }
+  document.querySelectorAll('.ticket[data-start]').forEach(function (t) {
+    var start = new Date(t.getAttribute('data-start')), end = new Date(t.getAttribute('data-end'));
+    var cd = t.querySelector('.countdown'), txt = t.querySelector('.cd-text');
+    if (now > end) { t.classList.add('is-past'); return; }
+    var label;
+    if (now >= start) label = 'Live now';
+    else if (ukDay(now) === ukDay(start)) label = 'Today';
+    else {
+      var tomorrow = new Date(now.getTime() + 864e5);
+      if (ukDay(tomorrow) === ukDay(start)) label = 'Tomorrow';
+      else label = 'In ' + Math.ceil((start - now) / 864e5) + ' days';
+    }
+    txt.textContent = label; cd.hidden = false;
+  });
+})();
