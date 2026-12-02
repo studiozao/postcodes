@@ -204,7 +204,7 @@ p.append(f"""<main id="main">
     <p class="label">Place-based growth</p>
     <h1>What could growth look like in your area?</h1>
     <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design business support, skills and community engagement together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
-    <p class="tagline">Growth in every postcode.</p>
+    <p class="tagline">Place-Based Growth: Prosperity in Every Postcode</p>
     <div class="actions">
       <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
       <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
