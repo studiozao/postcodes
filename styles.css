@@ -429,3 +429,7 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 }
 /* Hold the tiles still while someone is pointing at them */
 .tiles:hover .tile, .tiles:focus-within .tile { animation-play-state: paused; }
+/* "address copied" note shown after clicking an email button */
+.actions { position: relative; }
+.copied { flex-basis: 100%; font-size: .9375rem; font-weight: 500; color: var(--ink-3); }
+.cta .copied { color: var(--on-dark-dim); }

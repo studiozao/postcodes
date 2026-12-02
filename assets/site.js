@@ -70,3 +70,20 @@
     });
   }
 })();
+
+/* Email buttons: if the visitor has no email app, mailto links do nothing.
+   So also copy the address and show it briefly, which always works. */
+(function () {
+  document.querySelectorAll('a.btn[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var addr = a.getAttribute('href').slice(7).split('?')[0];
+      if (navigator.clipboard) { navigator.clipboard.writeText(addr).catch(function () {}); }
+      var tip = document.createElement('span');
+      tip.className = 'copied';
+      tip.setAttribute('role', 'status');
+      tip.textContent = addr + ' copied';
+      a.parentNode.appendChild(tip);
+      setTimeout(function () { tip.remove(); }, 3500);
+    });
+  });
+})();

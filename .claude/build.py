@@ -352,7 +352,6 @@ p.append(f"""        </ol>
       <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
       <a class="btn btn-ghost-light" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
     </div>
-    <p class="email-line">Or email us: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p class="small">Connects are small, invite-only roundtables for council and partnership leads, each on one topic. A new monthly series starts in January.</p>
   </div>
 </section>
