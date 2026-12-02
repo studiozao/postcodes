@@ -6,8 +6,8 @@
 
 :root {
   --white: #ffffff;
-  --paper: #f7f5f2;      /* NSS off-white page background */
-  --paper-2: #ffffff;    /* NSS white bands and cards */
+  --paper: #ffffff;      /* white bands */
+  --paper-2: #f4f4f5;    /* grey bands */
   --ink: #0f0f0f;
   --ink-2: #4a4a4a;
   --ink-3: #6b6b6b;
@@ -80,7 +80,7 @@ h1, h2, h3, h4 {
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 200;
-  background: rgba(247, 245, 242, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -201,7 +201,7 @@ h2.eyebrow {
 .card dl { margin: 0; display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
 .card dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--red); margin-top: 10px; }
 .card dd { margin: 0; }
-.proof { margin: 0; padding: 14px 16px; border-left: 3px solid var(--red); background: var(--paper); font-style: italic; }
+.proof { margin: 0; padding: 14px 16px; border-left: 3px solid var(--red); background: var(--paper-2); font-style: italic; }
 p.proof { font-style: normal; }
 .k { display: block; font: 700 .72rem var(--body); text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); font-style: normal; margin-bottom: 2px; }
 .ext { font-weight: 700; color: var(--red); }
