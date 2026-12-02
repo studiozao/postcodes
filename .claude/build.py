@@ -52,7 +52,7 @@ def head(title, desc, root):
 <link rel="stylesheet" href="{root}styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 """
 
@@ -169,8 +169,20 @@ def proof(c, root, on_page=False):
     return f'<blockquote class="proof"><span class="k">Quote</span> {t(c["quote"])}</blockquote>'
 
 
+# Anchor ids for the cards that the "See our work in" strip links to.
+CARD_ANCHORS = {
+    "impact-torbay": "torbay",
+    "impact-tamworth": "tamworth",
+    "tower-hamlets": "tower-hamlets",
+    "next-steps-studios": "south-london",
+}
+
+
 def card(c, strand):
-    return f"""<article class="card reveal">
+    anchor = CARD_ANCHORS.get(c["slug"])
+    id_attr = f' id="{anchor}"' if anchor else ""
+    back = '\n  <a class="back-top" href="#top">Back to top ↑</a>' if anchor else ""
+    return f"""<article class="card reveal"{id_attr}>
   <h4><a href="case-studies/{c['slug']}.html">{t(c['title'])}</a></h4>
   <dl>
     <dt>The challenge</dt><dd>{t(c['challenge'])}</dd>
@@ -178,7 +190,7 @@ def card(c, strand):
     <dt>What changed</dt><dd>{t(c['changed'])}</dd>
   </dl>
   {proof(c, '')}
-  <a class="more" href="case-studies/{c['slug']}.html" aria-label="Read the full case study: {html.escape(c['title'])}">Read the case study <span aria-hidden="true">&rarr;</span></a>
+  <a class="more" href="case-studies/{c['slug']}.html" aria-label="Read the full case study: {html.escape(c['title'])}">Read the case study <span aria-hidden="true">&rarr;</span></a>{back}
 </article>"""
 
 
@@ -191,7 +203,20 @@ HOW = [
     ("Accessible", "We design for people who don't usually take part."),
 ]
 
-PLACES = ["Torbay", "Tamworth", "Tower Hamlets", "East Sussex", "South London"]
+# "See our work in" strip. Anchor None = plain text (no case study content yet).
+PLACES = [
+    ("Torbay", "torbay"),
+    ("Tamworth", "tamworth"),
+    ("Tower Hamlets", None),
+    ("South London", "south-london"),
+]
+
+
+def place_item(name, anchor):
+    if anchor:
+        return f'<li><a href="#{anchor}">{name}</a></li>'
+    return ('<li><!-- TODO: make this a link to #tower-hamlets once the case study is filled in -->'
+            f'<span>{name}</span></li>')
 
 # ---------- index ----------
 p = [head("Place-based growth | Studio Zao",
@@ -214,11 +239,13 @@ p.append(f"""<main id="main">
 
 <section class="section" id="who">
   <div class="wrap split">
-    <h2 class="reveal">Who we are</h2>
+    <h2 class="eyebrow reveal">Who we are</h2>
     <div class="reveal">
-      <p class="big">Studio Zao is a London innovation and growth studio. For councils, we are the team that turns a plan into a programme people can use. We design it with local businesses and residents, run it in person, and adapt it as we learn.</p>
-      <p>We have delivered programmes in Torbay, Tamworth, Tower Hamlets, East Sussex and South London, for councils, partnerships and the people they serve.</p>
-      <ul class="places" aria-label="Places we have worked">{''.join(f'<li>{x}</li>' for x in PLACES)}</ul>
+      <p class="big">Studio Zao is an entrepreneurial, delivery-led London studio. We propose what others don't, then we deliver it. We take ideas from first brief to launch, and we stay on the ground until they work. Councils and partners, including the South London Partnership and the Mayor of London, work with us to design and run programmes with local businesses and residents.</p>
+      <div class="work-in">
+        <p class="work-in-label">See our work in:</p>
+        <ul class="places">{''.join(place_item(n, a) for n, a in PLACES)}</ul>
+      </div>
     </div>
   </div>
 </section>
