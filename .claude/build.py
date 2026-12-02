@@ -30,6 +30,9 @@ LATER_CONNECTS = {
     "blurb": "A new monthly series. Dates and topics coming soon.",
 }
 
+# ---- SUBSCRIBE: Google Form for Connect invites and updates ----
+SUBSCRIBE_URL = "https://docs.google.com/forms/d/1c-7ZxMgOO0tVIf17uW0Oh1f76wyphYaiqWkgw2KnU10/viewform"
+
 # ---- HERO LINKS ----
 # Chris's 30-minute Calendly. "#" until he sets it up.
 CHRIS_CALENDLY_URL = "mailto:marketing@studiozao.com?subject=30-minute%20call"  # swap for a Calendly link later
@@ -124,6 +127,7 @@ def footer():
     <div class="foot-col">
       <p class="foot-h">Contact</p>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <a href="{SUBSCRIBE_URL}" target="_blank" rel="noopener noreferrer">Subscribe to updates →</a>
       <p>Studio Zao, London</p>
     </div>
     <div class="foot-col">
@@ -424,6 +428,14 @@ p.append(f"""        </ol>
           <a class="btn btn-ghost" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
         </div>
       </article>
+    </div>
+    <div class="subscribe reveal">
+      <span class="sub-icon" aria-hidden="true">✉</span>
+      <div class="sub-text">
+        <h3>Never miss a Connect</h3>
+        <p>Get the next invite in your inbox, plus the occasional update on what we are learning about local growth.</p>
+      </div>
+      <a class="btn" href="{SUBSCRIBE_URL}" target="_blank" rel="noopener noreferrer">Subscribe <span class="nudge" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

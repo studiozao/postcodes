@@ -521,3 +521,13 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 .filters + .work-grid { margin-top: 24px; }
 .work-card.is-filtered { display: none; }
 @media (prefers-reduced-motion: reduce) { .filter:hover { transform: none; } }
+/* Connects: subscribe strip */
+.subscribe { margin-top: 24px; display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center;
+  padding: 24px 28px; border-radius: 14px; background: var(--paper-2); border: 1.5px dashed var(--line-strong); }
+.subscribe h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
+.subscribe p { margin: 6px 0 0; }
+.sub-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--red); color: #fff; font-size: 1.4rem;
+  animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-6deg); } }
+@media (max-width: 700px) { .subscribe { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sub-icon { animation: none; } }
