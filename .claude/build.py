@@ -4,8 +4,7 @@ import html, re, os, sys
 
 OUT = sys.argv[1]
 from urllib.parse import quote as _q
-CONNECT_INVITE = "mailto:chris@studiozao.com?subject=Connect%20invite"
-CHRIS_EMAIL = "chris@studiozao.com"
+CONNECT_INVITE = "mailto:marketing@studiozao.com?subject=Connect%20invite"
 EMAIL = "marketing@studiozao.com"
 
 # ---- BANNER: the one place to change the top-of-page banner ----
@@ -17,13 +16,13 @@ BANNER_URL = "https://calendly.com/studio_zao/place-based-growth-impact-tamworth
 
 # ---- HERO LINKS ----
 # Chris's 30-minute Calendly. "#" until he sets it up.
-CHRIS_CALENDLY_URL = "#"
+CHRIS_CALENDLY_URL = "mailto:marketing@studiozao.com?subject=30-minute%20call"  # swap for a Calendly link later
 EVENT_URL = BANNER_URL
 
 
 def ext_attrs(url):
     """Open real links in a new tab; leave the '#' placeholder alone."""
-    return '' if url == "#" else ' target="_blank" rel="noopener noreferrer"'
+    return '' if url == "#" or url.startswith("mailto:") else ' target="_blank" rel="noopener noreferrer"'
 
 
 def t(s):
@@ -353,7 +352,7 @@ p.append(f"""        </ol>
       <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
       <a class="btn btn-ghost-light" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
     </div>
-    <p class="email-line">Or email Chris Baker, Director: <a href="mailto:{CHRIS_EMAIL}">{CHRIS_EMAIL}</a></p>
+    <p class="email-line">Or email us: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p class="small">Connects are small, invite-only roundtables for council and partnership leads, each on one topic. A new monthly series starts in January.</p>
   </div>
 </section>
