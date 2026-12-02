@@ -148,7 +148,7 @@ STRANDS = [
     {"id": "business", "name": "Business support",
      "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses. Growing businesses create jobs for people leaving skills programmes."},
     {"id": "skills", "name": "Employment, skills and jobs",
-     "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work. Some participants go on to start businesses of their own."},
+     "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work. Around a quarter of our last cohort want to start ventures of their own."},
     {"id": "community", "name": "Community engagement and co-design",
      "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind. It shows which support people will actually use."},
 ]
@@ -158,63 +158,62 @@ STRANDS = [
 # Set "hidden": True to switch a card off without deleting it.
 WORK = [
     {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "Impact Torbay",
-     "challenge": "[one line on the challenge for Torbay's businesses]",
-     "did": "[what the programme delivered]",
-     "outcome": "[outcome, with a figure if confirmed]",
-     "quote": "[quote from Gemma, pending consent]"},
+     "challenge": "Torbay needed new businesses, jobs and local innovation to keep talent and investment in the Bay.",
+     "did": "From April 2023 to March 2025, we ran hackathons, seven week accelerators with seed grants, and community hacks for Torbay Council, funded by the UK Shared Prosperity Fund.",
+     "outcome": "100+ businesses supported, £150,000 in grants, 18 new jobs and 18 new products and services.",
+     "link": ("See the programme →", "https://www.impact-torbay.com/")},
     {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "Impact Tamworth",
-     "challenge": "[one line on the challenge]",
-     "did": "[what the programme delivered]",
-     "outcome": "[outcome, with a figure if confirmed]",
-     "quote": "[quote, pending consent]"},
+     "challenge": "Tamworth businesses lacked the introductions and confidence to raise investment, which tends to cluster around Birmingham and Coventry.",
+     "did": "A free investment readiness programme for Tamworth Borough Council, funded by the UK Shared Prosperity Fund: two cohorts, three workshops each, three weeks of testing and Tamworth's first investor pitch day.",
+     "outcome": "12 businesses completed, 7 pitched to investors, and over £750,000 of investment was secured, in progress or applied for.",
+     "quote": ("Before attending the workshops, I felt like key pieces of the puzzle were missing. The guidance helped everything start to come together.",
+               "Stacy Anderson, Parent with Confidence")},
     {"id": "east-sussex", "tag": "Business support", "place": "East Sussex", "title": "Create East Sussex",
-     "challenge": "[one line on the challenge for creative businesses in East Sussex]",
-     "did": "We run free, practical sessions for creative businesses across East Sussex, where owners work through real challenges such as pricing, marketing and growth, and leave with a plan for the next 30 days.",
-     "outcome": "[outcome, with a figure if confirmed]",
-     "funded": "[funder, confirm]",
+     "challenge": "Creative businesses juggle client work with marketing, pricing and planning, and want more connections with each other.",
+     "did": "Free two hour Connects across the county, plus up to six hours of free one to one mentoring for creative businesses.",
+     "outcome": "36 creative businesses have already had two or more hours of support, ahead of the programme target.",
+     "note": "Funded by the Sussex and Brighton Strategic Authority and East Sussex County Council. Managed by East Sussex County Council and delivered by Studio Zao.",
      "link": ("See the programme →", "https://create-east-sussex.studiozao.com/")},
     {"id": "south-london", "tag": "Skills and employment", "place": "South London", "title": "Next Steps Studios",
-     "challenge": "Many recent graduates in South London were unsure what to do next.",
+     "challenge": "Many recent graduates in South London were unsure what to do next, as entry-level roles shrink.",
      "did": "A free, three week, in-person programme at Clapham Junction in summer 2026. Teams built and tested ideas on real briefs from Peabody, Unilever and EY Foundation, used AI throughout, and pitched at a live showcase.",
-     "outcome": "[outcome, with a figure if confirmed]",
-     "supported": "the South London Partnership and the Mayor of London",
+     "outcome": "13 of 14 graduates completed, and every one left with a digital badge, a reviewed CV and a next steps plan.",
+     "quote": ("The process of defining their brief was also genuinely useful for us at EY Foundation.",
+               "Freya Mumford, Future of Work Strategy, EY Foundation"),
+     "note": "Supported by the South London Partnership and the Mayor of London.",
      "link": ("See the programme →", "https://nss.studiozao.com")},
-    {"id": "tower-hamlets", "tag": "[Skills and employment, confirm with Sara]", "place": "Tower Hamlets",
-     "title": "[programme name]",
-     "challenge": "[one line on the challenge]",
-     "did": "[what the programme delivered]",
-     "outcome": "[outcome, with a figure if confirmed]",
-     "hidden": True},  # hidden until Sara's content is in
+    {"id": "tower-hamlets", "tag": "Skills and employment", "place": "Tower Hamlets", "title": "Women Mean Business",
+     "challenge": "Women from under-represented communities faced barriers of confidence, language and caring responsibilities when starting a business.",
+     "did": "A business programme for women, with coaching, workshops and peer support, funded by Tower Hamlets Council.",
+     "outcome": "179 women applied, and 51 of 52 starters completed.",
+     "note": "Delivered by Sara Carter, now Associate Director at Studio Zao."},
     {"id": "slp-retrofit", "tag": "Community engagement", "place": "South London",
      "title": "Green retrofit roadmap, South London Partnership",
-     "challenge": "[one line on the retrofit challenge, confirm scope]",
-     "did": "We brought partners together through a roundtable and a hack on green retrofit, then turned what we heard into a roadmap report.",
-     "outcome": "[outcome, confirm]",
-     "link": ("[link to the report, if public]", None)},
-    {"id": "community-led", "tag": "Community engagement", "place": "Torbay",
-     "title": "[Community hacks, Torbay, confirm name]",
-     "challenge": "[one line on the challenge]",
-     "did": "We ran community hacks, including a stand-up paddleboarding hack and a creative hack, with residents and local businesses. [confirm details]",
-     "outcome": "The hacks led to community-led projects. [confirm and add specifics]",
-     "quote": "[quote, pending consent]"},
+     "challenge": "South London partners had no shared view on which retrofit levers to pull first to cut emissions by 2030.",
+     "did": "We facilitated a roundtable of 50+ stakeholders at the University of Roehampton in May 2024, then turned it into a published roadmap.",
+     "outcome": "The Partnership now uses the roadmap to set its retrofit priorities on skills, market demand and innovation.",
+     "quote": ("Studio Zao are quick, responsive and work efficiently which was essential for this piece of work.",
+               "Polly Persechino, Head of Economy, Skills and Employment, South London Partnership"),
+     "link": ("Read the roadmap →", "https://big-knowledge.co.uk/wp-content/uploads/2024/08/South-London-Retrofit-Roadmap_July-2024_Studio-Zao-2.pdf")},
+    {"id": "community-led", "tag": "Community engagement", "place": "Torbay", "title": "Community hackathons, Torbay",
+     "challenge": "Sectors such as watersports and the creative industries were poorly served by traditional business support.",
+     "did": "We ran community hackathons, including a Stand Up Paddleboarding Hack in March 2024 and a Creatives Hack in July 2024 with 40+ creatives.",
+     "outcome": "The paddleboarding community set up a CIC and won the bid to host the SUP World Championships, and the creatives set up a funded, member-led cluster."},
 ]
 
 
 def work_card(c):
     hidden = ' data-hidden="true"' if c.get("hidden") else ""
     extra = ""
-    if c.get("funded"):
-        extra += f'\n    <p class="supported"><span>Funded by</span> {t(c["funded"])}</p>'
-    if c.get("supported"):
-        extra += f'\n    <p class="supported"><span>Supported by</span> {t(c["supported"])}</p>'
     if c.get("quote"):
-        extra += f'\n    <blockquote class="proof">{t(c["quote"])}</blockquote>'
+        q, who = c["quote"]
+        extra += (f'\n    <blockquote class="proof" data-quote><p>“{t(q)}”</p>'
+                  f'<footer>{t(who)}</footer></blockquote>')
+    if c.get("note"):
+        extra += f'\n    <p class="supported">{t(c["note"])}</p>'
     if c.get("link"):
         label, href = c["link"]
-        if href:
-            extra += f'\n    <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">{t(label)}</a>'
-        else:
-            extra += f'\n    <p class="ext">{t(label)}</p>'
+        extra += f'\n    <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">{t(label)}</a>'
     return f"""<article class="work-card reveal" id="{c['id']}"{hidden}>
     <p class="tag">{t(c['tag'])}</p>
     <p class="place">{t(c['place'])}</p>
@@ -229,14 +228,14 @@ def work_card(c):
 
 
 # "See our work" strip: one pill per visible case study card.
-# Add ("Tower Hamlets", "tower-hamlets") once that card is filled in and unhidden.
 PLACES = [
     ("Impact Torbay", "torbay"),
     ("Impact Tamworth", "tamworth"),
     ("Create East Sussex", "east-sussex"),
     ("Next Steps Studios", "south-london"),
+    ("Women Mean Business", "tower-hamlets"),
     ("Green retrofit roadmap", "slp-retrofit"),
-    ("Community hacks", "community-led"),
+    ("Community hackathons", "community-led"),
 ]
 
 
@@ -247,7 +246,7 @@ def place_item(name, anchor):
             f'<span>{name}</span></li>')
 
 # ---------- index ----------
-# ---- POSTCODE TILES (hero): add more here later, e.g. ("E1", "Tower Hamlets", "tower-hamlets") ----
+# ---- POSTCODE TILES (hero): add more here later ----
 # (postcode district, place shown under it, case study anchor)
 POSTCODES = [
     ("TQ1", "Torbay", "torbay"),
@@ -260,6 +259,7 @@ POSTCODES = [
     ("KT1", "South London", "slp-retrofit"),
     ("SW19", "South London", "slp-retrofit"),
     ("SM1", "South London", "slp-retrofit"),
+    ("E1", "Tower Hamlets", "tower-hamlets"),
 ]
 
 UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path.txt")).read()
@@ -267,8 +267,9 @@ UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path
 # Map dots: (label, anchor or None, x, y, label x, label y, text anchor)
 MAP_DOTS = [
     ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
-    ("South London", "south-london", 241.8, 401.3, 300, 390, "start"),
-    ("East Sussex", "east-sussex", 247.3, 431.9, 300, 452, "start"),
+    ("Tower Hamlets", "tower-hamlets", 246.1, 398.2, 300, 364, "start"),
+    ("South London", "south-london", 241.8, 401.3, 300, 410, "start"),
+    ("East Sussex", "east-sussex", 247.3, 431.9, 300, 456, "start"),
     ("Torbay", "torbay", 140.0, 453.5, 154, 474, "start"),
 ]
 
@@ -373,7 +374,6 @@ p.append(f"""        </ol>
   </div>
 </section>
 
-<!-- DRAFT: placeholders must be filled or the card hidden before launch -->
 <section class="section tint work" id="work">
   <div class="wrap">
     <p class="label reveal">Our work</p>

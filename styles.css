@@ -509,3 +509,7 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
   .js .ticket.reveal:not(.in) .stub { transform: none; }
 }
 .connect-chip .chip-arrow { margin-left: 8px; }
+/* Case study quotes */
+.work-card blockquote.proof p { margin: 0; }
+.work-card blockquote.proof footer { margin-top: 8px; font-style: normal; font-size: .85rem; font-weight: 600; color: var(--ink-3); }
+[data-quote][hidden] { display: none !important; }
