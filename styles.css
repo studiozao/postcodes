@@ -50,7 +50,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .skip:focus { left: 8px; top: 8px; }
 
 /* Placeholders: kept visible on purpose until real content arrives */
-.ph {
+.placeholder {
   background: var(--ph-bg);
   border-bottom: 2px dashed var(--ph-line);
   padding: 0 3px;
@@ -239,3 +239,45 @@ p.proof { font-style: normal; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .card, .card::before { transition: none; }
 }
+
+/* What we do: the three strands side by side */
+.strand-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
+.strand-grid .strand-head { display: block; max-width: none; border-top: 1px solid var(--line-strong); padding-top: 20px; }
+.strand-grid .strand-head .num { font-size: 1.4rem; margin-bottom: 10px; }
+@media (max-width: 900px) { .strand-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Our work: case study cards */
+.section-intro { max-width: 60ch; }
+.work { border-bottom: 1px solid var(--line); }
+.work h2 { max-width: 20ch; }
+.label-num { margin-right: 8px; opacity: .75; }
+.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+@media (max-width: 1000px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .work-grid { grid-template-columns: 1fr; } }
+.work-card {
+  position: relative; display: flex; flex-direction: column; gap: 12px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 2px; padding: 28px;
+  transition: box-shadow .3s var(--ease-out);
+}
+.work-card::before { content: ""; position: absolute; top: -1px; left: -1px; width: 90px; height: 4px; background: var(--red); transition: width .4s var(--ease-out); }
+.work-card:hover { box-shadow: 0 18px 40px -28px rgba(17,17,17,.45); }
+.work-card:hover::before { width: calc(100% + 2px); }
+.work-card .tag { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.work-card .place { margin: 0; font-size: .9375rem; font-weight: 500; color: var(--ink-3); }
+.work-card h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); }
+.work-card dl { margin: 4px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.work-card dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--ink); margin-top: 12px; }
+.work-card dt:first-child { margin-top: 0; }
+.work-card dd { margin: 2px 0 0; font-size: 1rem; }
+.work-card .supported { margin: 0; font-size: .875rem; color: var(--ink-3); }
+.work-card .supported span { font-weight: 700; color: var(--ink-2); }
+.work-card .proof { font-size: .975rem; }
+.work-card .ext { margin: 0; font-weight: 700; color: var(--red); text-decoration: none; }
+.work-card a.ext:hover { text-decoration: underline; }
+.work-card .back-top { margin-top: auto; padding-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .work-card, .work-card::before { transition: none; } }
+
+/* Switch a card off without deleting it */
+[data-hidden="true"] { display: none !important; }
+.nowrap { white-space: nowrap; }
+.strand-grid .strand-head h3 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); }

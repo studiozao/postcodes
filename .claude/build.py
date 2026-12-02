@@ -24,13 +24,12 @@ EVENT_URL = BANNER_URL
 def ext_attrs(url):
     """Open real links in a new tab; leave the '#' placeholder alone."""
     return '' if url == "#" else ' target="_blank" rel="noopener noreferrer"'
-os.makedirs(os.path.join(OUT, "case-studies"), exist_ok=True)
 
 
 def t(s):
     """Escape text and highlight [placeholders]."""
     s = html.escape(s, quote=False)
-    return re.sub(r"\[([^\]]+)\]", r'<span class="ph">[\1]</span>', s)
+    return re.sub(r"\[([^\]]+)\]", r'<span class="placeholder">[\1]</span>', s)
 
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -106,92 +105,79 @@ def footer():
 
 
 STRANDS = [
-    {
-        "id": "business",
-        "name": "Business support",
-        "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses.",
-        "cases": [
-            {"slug": "impact-torbay", "title": "Impact Torbay",
-             "challenge": "[what Torbay needed]",
-             "did": "We designed and ran a business support programme for [who] in Torbay [length, format].",
-             "changed": "[number of businesses supported; key outcomes]",
-             "quote": "[from Gemma, Torbay, if she agrees]"},
-            {"slug": "impact-tamworth", "title": "Impact Tamworth",
-             "challenge": "[what Tamworth needed]",
-             "did": "[programme, length, who it supported]",
-             "changed": "[outcomes]",
-             "quote": "[from Tamworth, if they agree]"},
-        ],
-    },
-    {
-        "id": "skills",
-        "name": "Employment, skills and jobs",
-        "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work.",
-        "cases": [
-            {"slug": "next-steps-studios", "title": "Next Steps Studios, South London",
-             "challenge": "Many recent graduates in South London are unsure what comes next.",
-             "did": "We ran a free, three-week, in-person programme at Clapham Junction from 22 June to 10 July 2026. Teams built and tested business ideas on real briefs from Peabody, Unilever and EY Foundation, used AI tools throughout, and pitched to partners and employers at a showcase. Supported by the South London Partnership and the Mayor of London.",
-             "changed": "[number of participants; outcomes]",
-             "link": ("See the programme", "https://nss.studiozao.com")},
-            {"slug": "tower-hamlets", "title": "Tower Hamlets",
-             "challenge": "[from Sara]",
-             "did": "[from Sara]",
-             "changed": "[from Sara]",
-             "quote": "[from Sara]"},
-        ],
-    },
-    {
-        "id": "community",
-        "name": "Community engagement and co-design",
-        "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind.",
-        "cases": [
-            {"slug": "slp-retrofit-roadmap", "title": "South London Partnership retrofit roadmap",
-             "challenge": "[what SLP needed on green retrofit]",
-             "did": "We brought people together through a roundtable and a hack, and turned what we heard into a roadmap report [confirm scope].",
-             "changed": "[outcome]",
-             "link_ph": "[report, if public]"},
-            {"slug": "torbay-community-hack", "title": "Community hack, Torbay",
-             "challenge": "[what the community needed]",
-             "did": "We ran a community hack around stand-up paddleboarding [confirm name and details].",
-             "changed": "[the community-led outcomes]",
-             "quote": "[if available]"},
-        ],
-    },
+    {"id": "business", "name": "Business support",
+     "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses."},
+    {"id": "skills", "name": "Employment, skills and jobs",
+     "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work."},
+    {"id": "community", "name": "Community engagement and co-design",
+     "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind."},
+]
+
+# ---- OUR WORK: the six case study cards, in page order ----
+# Anything in [square brackets] is a placeholder and is highlighted on the page.
+# Set "hidden": True to switch a card off without deleting it.
+WORK = [
+    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "Impact Torbay",
+     "challenge": "[one line on the challenge for Torbay's businesses]",
+     "did": "[what the programme delivered]",
+     "outcome": "[outcome, with a figure if confirmed]",
+     "quote": "[quote from Gemma, pending consent]"},
+    {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "Impact Tamworth",
+     "challenge": "[one line on the challenge]",
+     "did": "[what the programme delivered]",
+     "outcome": "[outcome, with a figure if confirmed]",
+     "quote": "[quote, pending consent]"},
+    {"id": "south-london", "tag": "Skills and employment", "place": "South London", "title": "Next Steps Studios",
+     "challenge": "Many recent graduates in South London were unsure what to do next.",
+     "did": "A free, three week, in-person programme at Clapham Junction in summer 2026. Teams built and tested ideas on real briefs from Peabody, Unilever and EY Foundation, used AI throughout, and pitched at a live showcase.",
+     "outcome": "[outcome, with a figure if confirmed]",
+     "supported": "the South London Partnership and the Mayor of London",
+     "link": ("See the programme →", "https://nss.studiozao.com")},
+    {"id": "tower-hamlets", "tag": "[Skills and employment, confirm with Sara]", "place": "Tower Hamlets",
+     "title": "[programme name]",
+     "challenge": "[one line on the challenge]",
+     "did": "[what the programme delivered]",
+     "outcome": "[outcome, with a figure if confirmed]",
+     "hidden": True},  # hidden until Sara's content is in
+    {"id": "slp-retrofit", "tag": "Community engagement", "place": "South London",
+     "title": "Green retrofit roadmap, South London Partnership",
+     "challenge": "[one line on the retrofit challenge, confirm scope]",
+     "did": "We brought partners together through a roundtable and a hack on green retrofit, then turned what we heard into a roadmap report.",
+     "outcome": "[outcome, confirm]",
+     "link": ("[link to the report, if public]", None)},
+    {"id": "community-led", "tag": "Community engagement", "place": "Torbay",
+     "title": "[Community hacks, Torbay, confirm name]",
+     "challenge": "[one line on the challenge]",
+     "did": "We ran community hacks, including a stand-up paddleboarding hack and a creative hack, with residents and local businesses. [confirm details]",
+     "outcome": "The hacks led to community-led projects. [confirm and add specifics]",
+     "quote": "[quote, pending consent]"},
 ]
 
 
-def proof(c, root, on_page=False):
-    if "link" in c:
+def work_card(c):
+    hidden = ' data-hidden="true"' if c.get("hidden") else ""
+    extra = ""
+    if c.get("supported"):
+        extra += f'\n    <p class="supported"><span>Supported by</span> {t(c["supported"])}</p>'
+    if c.get("quote"):
+        extra += f'\n    <blockquote class="proof">{t(c["quote"])}</blockquote>'
+    if c.get("link"):
         label, href = c["link"]
-        return f'<a class="ext" href="{href}">{t(label)} <span aria-hidden="true">&#8599;</span></a>'
-    if "link_ph" in c:
-        return f'<p class="proof"><span class="k">Link</span> {t(c["link_ph"])}</p>'
-    return f'<blockquote class="proof"><span class="k">Quote</span> {t(c["quote"])}</blockquote>'
-
-
-# Anchor ids for the cards that the "See our work in" strip links to.
-CARD_ANCHORS = {
-    "impact-torbay": "torbay",
-    "impact-tamworth": "tamworth",
-    "tower-hamlets": "tower-hamlets",
-    "next-steps-studios": "south-london",
-}
-
-
-def card(c, strand):
-    anchor = CARD_ANCHORS.get(c["slug"])
-    id_attr = f' id="{anchor}"' if anchor else ""
-    back = '\n  <a class="back-top" href="#top">Back to top ↑</a>' if anchor else ""
-    return f"""<article class="card reveal"{id_attr}>
-  <h4><a href="case-studies/{c['slug']}.html">{t(c['title'])}</a></h4>
-  <dl>
-    <dt>The challenge</dt><dd>{t(c['challenge'])}</dd>
-    <dt>What we did</dt><dd>{t(c['did'])}</dd>
-    <dt>What changed</dt><dd>{t(c['changed'])}</dd>
-  </dl>
-  {proof(c, '')}
-  <a class="more" href="case-studies/{c['slug']}.html" aria-label="Read the full case study: {html.escape(c['title'])}">Read the case study <span aria-hidden="true">&rarr;</span></a>{back}
-</article>"""
+        if href:
+            extra += f'\n    <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">{t(label)}</a>'
+        else:
+            extra += f'\n    <p class="ext">{t(label)}</p>'
+    return f"""<article class="work-card reveal" id="{c['id']}"{hidden}>
+    <p class="tag">{t(c['tag'])}</p>
+    <p class="place">{t(c['place'])}</p>
+    <h3>{t(c['title'])}</h3>
+    <dl>
+      <dt>The challenge</dt><dd>{t(c['challenge'])}</dd>
+      <dt>What we did</dt><dd>{t(c['did'])}</dd>
+      <dt>Outcome</dt><dd>{t(c['outcome'])}</dd>
+    </dl>{extra}
+    <a class="back-top" href="#top">Back to top ↑</a>
+  </article>"""
 
 
 HOW = [
@@ -279,19 +265,28 @@ p.append(f"""<main id="main">
     <h2 class="reveal">What we do</h2>
     <p class="section-intro reveal">What could growth look like in your area?</p>
 """)
+p.append('    <div class="strand-grid">\n')
 for i, s in enumerate(STRANDS, 1):
-    p.append(f"""    <div class="strand" id="{s['id']}">
-      <div class="strand-head reveal">
+    p.append(f"""      <div class="strand-head reveal" id="{s['id']}">
         <p class="num">0{i}</p>
-        <h3>{t(s['name'])}</h3>
+        <h3>{t(s['name']).replace('co-design', '<span class="nowrap">co-design</span>')}</h3>
         <p>{t(s['intro'])}</p>
       </div>
-      <div class="cards">
-        {''.join(card(c, s) for c in s['cases'])}
-      </div>
-    </div>
 """)
-p.append(f"""  </div>
+p.append(f"""    </div>
+  </div>
+</section>
+
+<!-- DRAFT: placeholders must be filled or the card hidden before launch -->
+<section class="section work" id="work">
+  <div class="wrap">
+    <p class="label reveal"><span class="label-num">04</span> Our work</p>
+    <h2 class="reveal">What we've launched in places like yours</h2>
+    <p class="section-intro reveal">Business support, skills and community engagement work best together. Here is some of what we have delivered across the UK.</p>
+    <div class="work-grid">
+  {"".join(work_card(c) for c in WORK)}
+    </div>
+  </div>
 </section>
 
 <section class="section" id="value">
@@ -319,42 +314,6 @@ p.append(f"""  </div>
 """)
 p.append(footer())
 open(os.path.join(OUT, "index.html"), "w").write("".join(p))
-
-# ---------- case study pages ----------
-for s in STRANDS:
-    for c in s["cases"]:
-        q = [head(f"{c['title']} | Local economic prosperity | Studio Zao",
-                  f"Case study: {c['title']}. {s['name']} by Studio Zao.", "../"),
-             header("../")]
-        q.append(f"""<main id="main">
-<section class="hero hero-case">
-  <div class="wrap">
-    <p class="label"><a href="../index.html#{s['id']}">{t(s['name'])}</a></p>
-    <h1>{t(c['title'])}</h1>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap case">
-    <h2>The challenge</h2><p>{t(c['challenge'])}</p>
-    <h2>What we did</h2><p>{t(c['did'])}</p>
-    <h2>What changed</h2><p>{t(c['changed'])}</p>
-    {('<h2>See more</h2><p>' + proof(c, '../') + '</p>') if 'link' in c else ''}
-    {('<h2>Report</h2><p>' + t(c['link_ph']) + '</p>') if 'link_ph' in c else ''}
-    {('<h2>In their words</h2><blockquote class="pull">' + t(c['quote']) + '</blockquote>') if 'quote' in c else ''}
-    <p class="back"><a href="../index.html#what">&larr; Back to all our work</a></p>
-  </div>
-</section>
-<section class="cta">
-  <div class="wrap">
-    <h2>Let's talk about your area</h2>
-    <p class="lede">Tell us what you want to change locally. We will tell you honestly whether we can help, and what has worked elsewhere.</p>
-    <div class="actions"><a class="btn btn-light" href="{BOOK}">Book a 30-minute conversation</a></div>
-  </div>
-</section>
-</main>
-""")
-        q.append(footer())
-        open(os.path.join(OUT, "case-studies", c["slug"] + ".html"), "w").write("".join(q))
 
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 print("built")
