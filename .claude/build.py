@@ -186,7 +186,8 @@ WORK = [
      "challenge": "Some older, disabled and less mobile residents avoided their high streets because they could not find a suitable toilet.",
      "did": "We engaged more than 1,000 residents, businesses and stakeholders through consultation and participatory mapping, then co-designed a scheme with local businesses for Tower Hamlets Council.",
      "outcome": "The scheme grew from zero to about 120 venues providing 468 toilets, with printed and online maps.",
-     "note": "Delivered by Sara Carter, now Associate Director at Studio Zao."},
+     "note": "Delivered by Sara Carter, now Associate Director at Studio Zao.",
+     "hidden": True},  # hidden for now; also re-add its strip button, E1 tile and map dot when unhiding
     {"id": "slp-retrofit", "tag": "Community engagement", "place": "South London",
      "title": "Green retrofit roadmap, South London Partnership",
      "challenge": "South London partners had no shared view on which retrofit levers to pull first to cut emissions by 2030.",
@@ -214,7 +215,7 @@ def work_card(c):
     if c.get("link"):
         label, href = c["link"]
         extra += f'\n    <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">{t(label)}</a>'
-    return f"""<article class="work-card reveal" id="{c['id']}"{hidden}>
+    return f"""<article class="work-card reveal" id="{c['id']}" data-strand="{html.escape(c['tag'])}"{hidden}>
     <p class="tag">{t(c['tag'])}</p>
     <p class="place">{t(c['place'])}</p>
     <h3>{t(c['title'])}</h3>
@@ -233,7 +234,6 @@ PLACES = [
     ("Impact Tamworth", "tamworth"),
     ("Create East Sussex", "east-sussex"),
     ("Next Steps Studios", "south-london"),
-    ("Women Mean Business", "tower-hamlets"),
     ("Green retrofit roadmap", "slp-retrofit"),
     ("Community hackathons", "community-led"),
 ]
@@ -259,7 +259,6 @@ POSTCODES = [
     ("KT1", "South London", "slp-retrofit"),
     ("SW19", "South London", "slp-retrofit"),
     ("SM1", "South London", "slp-retrofit"),
-    ("E1", "Tower Hamlets", "tower-hamlets"),
 ]
 
 UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path.txt")).read()
@@ -267,8 +266,7 @@ UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path
 # Map dots: (label, anchor or None, x, y, label x, label y, text anchor)
 MAP_DOTS = [
     ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
-    ("Tower Hamlets", "tower-hamlets", 246.1, 398.2, 300, 364, "start"),
-    ("South London", "south-london", 241.8, 401.3, 300, 410, "start"),
+    ("South London", "south-london", 241.8, 401.3, 300, 396, "start"),
     ("East Sussex", "east-sussex", 247.3, 431.9, 300, 456, "start"),
     ("Torbay", "torbay", 140.0, 453.5, 154, 474, "start"),
 ]
@@ -379,6 +377,12 @@ p.append(f"""        </ol>
     <p class="label reveal">Our work</p>
     <h2 class="reveal">What we've launched in places like yours</h2>
     <p class="section-intro reveal">Business support, skills and community engagement work best together. Here is some of what we have delivered across the UK.</p>
+    <div class="filters reveal" role="group" aria-label="Filter case studies">
+      <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="Business support" aria-pressed="false">Business support</button>
+      <button type="button" class="filter" data-filter="Skills and employment" aria-pressed="false">Skills and employment</button>
+      <button type="button" class="filter" data-filter="Community engagement" aria-pressed="false">Community engagement</button>
+    </div>
     <div class="work-grid">
   {"".join(work_card(c) for c in WORK)}
     </div>

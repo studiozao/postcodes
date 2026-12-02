@@ -513,3 +513,11 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 .work-card blockquote.proof p { margin: 0; }
 .work-card blockquote.proof footer { margin-top: 8px; font-style: normal; font-size: .85rem; font-weight: 600; color: var(--ink-3); }
 [data-quote][hidden] { display: none !important; }
+/* Our work: strand filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.filter { font: 600 .9375rem var(--body); padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--white); color: var(--ink); cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .15s; }
+.filter:hover { border-color: var(--ink); transform: translateY(-1px); }
+.filter.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.filters + .work-grid { margin-top: 24px; }
+.work-card.is-filtered { display: none; }
+@media (prefers-reduced-motion: reduce) { .filter:hover { transform: none; } }

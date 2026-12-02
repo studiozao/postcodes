@@ -119,3 +119,24 @@ if (!SHOW_QUOTES) {
     txt.textContent = label; cd.hidden = false;
   });
 })();
+
+/* Our work: filter cards by strand. Any link to a card resets the filter so it is never hidden. */
+(function () {
+  var buttons = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.work-card[data-strand]');
+  if (!buttons.length) return;
+  function apply(f) {
+    buttons.forEach(function (b) {
+      var on = b.getAttribute('data-filter') === f;
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    cards.forEach(function (c) {
+      c.classList.toggle('is-filtered', f !== 'all' && c.getAttribute('data-strand') !== f);
+    });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); }); });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var target = document.querySelector(a.getAttribute('href').length > 1 ? a.getAttribute('href') : null);
+    if (target && target.classList.contains('work-card')) a.addEventListener('click', function () { apply('all'); });
+  });
+})();
