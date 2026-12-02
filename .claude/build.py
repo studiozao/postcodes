@@ -189,13 +189,15 @@ def work_card(c):
   </article>"""
 
 
-# "See our work in" strip. Anchor None = plain text (no case study content yet).
+# "See our work" strip: one pill per visible case study card.
+# Add ("Tower Hamlets", "tower-hamlets") once that card is filled in and unhidden.
 PLACES = [
-    ("Torbay", "torbay"),
-    ("Tamworth", "tamworth"),
-    ("East Sussex", "east-sussex"),
-    ("Tower Hamlets", None),
-    ("South London", "south-london"),
+    ("Impact Torbay", "torbay"),
+    ("Impact Tamworth", "tamworth"),
+    ("Create East Sussex", "east-sussex"),
+    ("Next Steps Studios", "south-london"),
+    ("Green retrofit roadmap", "slp-retrofit"),
+    ("Community hacks", "community-led"),
 ]
 
 
@@ -296,7 +298,7 @@ p.append(f"""<main id="main">
       <p class="big">Studio Zao is an entrepreneurial, delivery-led London studio. We propose what others don't, then we deliver it. We take ideas from first brief to launch, and we stay on the ground until they work. Councils and partners, including the South London Partnership and the Mayor of London, work with us to design and run programmes with local businesses and residents.</p>
       <p class="who-line">Place-based growth starts with the place: its businesses, its residents and what they need next.</p>
       <div class="work-in">
-        <p class="work-in-label">See our work in:</p>
+        <p class="work-in-label">See our work:</p>
         <ul class="places">{''.join(place_item(n, a) for n, a in PLACES)}</ul>
       </div>
     </div>
