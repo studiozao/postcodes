@@ -147,7 +147,7 @@ def footer():
 STRANDS = [
     {"id": "business", "name": "Business support",
      "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses. Growing businesses create jobs for people leaving skills programmes."},
-    {"id": "skills", "name": "Employment, skills and jobs",
+    {"id": "skills", "name": "Skills and employment",
      "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work. Around a quarter of our last cohort want to start ventures of their own."},
     {"id": "community", "name": "Community engagement and co-design",
      "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind. It shows which support people will actually use."},
@@ -182,13 +182,13 @@ WORK = [
                "Freya Mumford, Future of Work Strategy, EY Foundation"),
      "note": "Supported by the South London Partnership and the Mayor of London.",
      "link": ("See the programme →", "https://nss.studiozao.com")},
-    {"id": "tower-hamlets", "tag": "Community engagement", "place": "Tower Hamlets", "title": "Community Toilet Scheme",
+    {"id": "tower-hamlets", "tag": "Community engagement and co-design", "place": "Tower Hamlets", "title": "Community Toilet Scheme",
      "challenge": "Some older, disabled and less mobile residents avoided their high streets because they could not find a suitable toilet.",
      "did": "We engaged more than 1,000 residents, businesses and stakeholders through consultation and participatory mapping, then co-designed a scheme with local businesses for Tower Hamlets Council.",
      "outcome": "The scheme grew from zero to about 120 venues providing 468 toilets, with printed and online maps.",
      "note": "Delivered by Sara Carter, now Associate Director at Studio Zao.",
      "hidden": True},  # hidden for now; also re-add its strip button, E1 tile and map dot when unhiding
-    {"id": "slp-retrofit", "tag": "Community engagement", "place": "South London",
+    {"id": "slp-retrofit", "tag": "Community engagement and co-design", "place": "South London",
      "title": "Green retrofit roadmap, South London Partnership",
      "challenge": "South London partners had no shared view on which retrofit levers to pull first to cut emissions by 2030.",
      "did": "We facilitated a roundtable of 50+ stakeholders at the University of Roehampton in May 2024, then turned it into a published roadmap.",
@@ -196,7 +196,7 @@ WORK = [
      "quote": ("Studio Zao are quick, responsive and work efficiently which was essential for this piece of work.",
                "Polly Persechino, Head of Economy, Skills and Employment, South London Partnership"),
      "link": ("Read the roadmap →", "https://big-knowledge.co.uk/wp-content/uploads/2024/08/South-London-Retrofit-Roadmap_July-2024_Studio-Zao-2.pdf")},
-    {"id": "community-led", "tag": "Community engagement", "place": "Torbay", "title": "Community hackathons, Torbay",
+    {"id": "community-led", "tag": "Community engagement and co-design", "place": "Torbay", "title": "Community hackathons, Torbay",
      "challenge": "Sectors such as watersports and the creative industries were poorly served by traditional business support.",
      "did": "We ran community hackathons, including a Stand Up Paddleboarding Hack in March 2024 and a Creatives Hack in July 2024 with 40+ creatives.",
      "outcome": "The paddleboarding community set up a CIC and won the bid to host the SUP World Championships, and the creatives set up a funded, member-led cluster."},
@@ -381,7 +381,7 @@ p.append(f"""        </ol>
       <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="filter" data-filter="Business support" aria-pressed="false">Business support</button>
       <button type="button" class="filter" data-filter="Skills and employment" aria-pressed="false">Skills and employment</button>
-      <button type="button" class="filter" data-filter="Community engagement" aria-pressed="false">Community engagement</button>
+      <button type="button" class="filter" data-filter="Community engagement and co-design" aria-pressed="false">Community engagement and co-design</button>
     </div>
     <div class="work-grid">
   {"".join(work_card(c) for c in WORK)}
