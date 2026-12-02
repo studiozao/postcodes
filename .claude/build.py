@@ -201,10 +201,14 @@ WORK = [
 ]
 
 
+# Quotes stay in the WORK data above; set to True to show them on the cards again.
+SHOW_QUOTES = False
+
+
 def work_card(c):
     hidden = ' data-hidden="true"' if c.get("hidden") else ""
     extra = ""
-    if c.get("quote"):
+    if SHOW_QUOTES and c.get("quote"):
         q, who = c["quote"]
         extra += (f'\n    <blockquote class="proof" data-quote><p>“{t(q)}”</p>'
                   f'<footer>{t(who)}</footer></blockquote>')

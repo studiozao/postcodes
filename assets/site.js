@@ -1,6 +1,6 @@
 /* ---- SETTINGS ----
    SHOW_QUOTES: set to false to hide every client quote on the page (blocks marked data-quote). */
-const SHOW_QUOTES = true;
+const SHOW_QUOTES = false;
 
 if (!SHOW_QUOTES) {
   document.querySelectorAll('[data-quote]').forEach(function (q) { q.hidden = true; });
