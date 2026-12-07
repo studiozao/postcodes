@@ -597,7 +597,7 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
     linear-gradient(to bottom, #fff 0%, #fff 22%, rgba(255,255,255,0) 34%),
     linear-gradient(to right, rgba(255,255,255,.86) 0%, rgba(255,255,255,.84) 58%, rgba(255,255,255,.35) 74%, rgba(255,255,255,.3) 100%),
     var(--hero-bg);
-  background-size: cover; background-position: center bottom; background-repeat: no-repeat;
+  background-size: cover; background-position: 35% center; background-repeat: no-repeat;
 }
 @media (max-width: 1000px) {
   /* text runs full width on smaller screens: white band at the top, then an even lighter wash */
