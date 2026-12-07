@@ -33,6 +33,9 @@ LATER_CONNECTS = {
 # ---- SUBSCRIBE: Google Form for Connect invites and updates ----
 SUBSCRIBE_URL = "https://docs.google.com/forms/d/1c-7ZxMgOO0tVIf17uW0Oh1f76wyphYaiqWkgw2KnU10/viewform"
 
+# ---- HERO BACKGROUND: faded photo behind the hero (file in assets/photos/, None = plain white) ----
+HERO_BG = None
+
 # ---- HERO LINKS ----
 # Chris's 30-minute Calendly: the one constant for both "Book a 30-minute call" buttons.
 # "#" until the link is sent; it does nothing when clicked until then.
@@ -359,7 +362,7 @@ def tile(i, c, n, a):
 tiles = "".join(tile(i, *pc) for i, pc in enumerate(POSTCODES))
 
 p.append(f"""<main id="main">
-<section class="hero">
+<section class="hero{' has-bg' if HERO_BG else ''}"{f' style="--hero-bg: url(assets/photos/{HERO_BG})"' if HERO_BG else ''}>
   <div class="wrap">
     <p class="eyebrow-line">A Studio Zao service</p>
     <p class="hero-title">Place-based growth</p>

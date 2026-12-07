@@ -588,3 +588,10 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 .outcome { margin: 0; font-weight: 700; color: var(--ink); }
 .card-body .back-top { margin-top: auto; padding-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .band-row img, .card-media img { transition: none; } }
+
+/* Hero: optional faded background photo (decorative, set HERO_BG in the build script) */
+.hero.has-bg {
+  background-image: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.75)), var(--hero-bg);
+  background-size: cover; background-position: center bottom; background-repeat: no-repeat;
+}
+@media (max-width: 700px) { .hero.has-bg { background-position: 50% 100%; } }
