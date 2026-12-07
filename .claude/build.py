@@ -4,8 +4,8 @@ import html, re, os, sys
 
 OUT = sys.argv[1]
 from urllib.parse import quote as _q
-CONNECT_INVITE = "mailto:marketing@studiozao.com?subject=Connect%20invite"
-EMAIL = "marketing@studiozao.com"
+CONNECT_INVITE = "mailto:hello@studiozao.com?subject=Connect%20invite"
+EMAIL = "hello@studiozao.com"
 
 # ---- BANNER: the one place to change the top-of-page banner ----
 # After 15 December, swap these for the next Connect. Set BANNER_TEXT to ""
@@ -34,8 +34,9 @@ LATER_CONNECTS = {
 SUBSCRIBE_URL = "https://docs.google.com/forms/d/1c-7ZxMgOO0tVIf17uW0Oh1f76wyphYaiqWkgw2KnU10/viewform"
 
 # ---- HERO LINKS ----
-# Chris's 30-minute Calendly. "#" until he sets it up.
-CHRIS_CALENDLY_URL = "mailto:marketing@studiozao.com?subject=30-minute%20call"  # swap for a Calendly link later
+# Chris's 30-minute Calendly: the one constant for both "Book a 30-minute call" buttons.
+# "#" until the link is sent; it does nothing when clicked until then.
+CHRIS_CALENDLY_URL = "#"
 EVENT_URL = BANNER_URL
 
 
@@ -157,80 +158,79 @@ STRANDS = [
      "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind. It shows which support people will actually use."},
 ]
 
-# ---- OUR WORK: the six case study cards, in page order ----
-# Anything in [square brackets] is a placeholder and is highlighted on the page.
+# ---- OUR WORK: the case study cards, in page order ----
+# photo: file in assets/photos/ (None = coloured header block with the place name).
 # Set "hidden": True to switch a card off without deleting it.
 WORK = [
-    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "Impact Torbay",
-     "challenge": "Torbay needed new businesses, jobs and local innovation to keep talent and investment in the Bay.",
-     "did": "From April 2023 to March 2025, we ran hackathons, seven week accelerators with seed grants, and community hacks for Torbay Council, funded by the UK Shared Prosperity Fund.",
-     "outcome": "100+ businesses supported, £150,000 in grants, 18 new jobs and 18 new products and services."},
-    {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "Impact Tamworth",
-     "challenge": "Tamworth businesses lacked the introductions and confidence to raise investment, which tends to cluster around Birmingham and Coventry.",
-     "did": "A free investment readiness programme for Tamworth Borough Council, funded by the UK Shared Prosperity Fund: two cohorts, three workshops each, three weeks of testing and Tamworth's first investor pitch day.",
-     "outcome": "12 businesses completed, 7 pitched to investors, and over £750,000 of investment was secured, in progress or applied for.",
-     "quote": ("Before attending the workshops, I felt like key pieces of the puzzle were missing. The guidance helped everything start to come together.",
-               "Stacy Anderson, Parent with Confidence")},
-    {"id": "east-sussex", "tag": "Business support", "place": "East Sussex", "title": "Create East Sussex",
-     "challenge": "Creative businesses juggle client work with marketing, pricing and planning, and want more connections with each other.",
-     "did": "Free two hour Connects across the county, plus up to six hours of free one to one mentoring for creative businesses.",
-     "outcome": "36 creative businesses have already had two or more hours of support, ahead of the programme target.",
-     "note": "Funded by the Sussex and Brighton Strategic Authority and East Sussex County Council. Managed by East Sussex County Council and delivered by Studio Zao.",
+    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "Impact Torbay", "photo": None,
+     "funder": "Funded by Torbay Council through the UK Shared Prosperity Fund.",
+     "did": "Hackathons, accelerators and seed grants for local businesses, 2023 to 2025.",
+     "outcome": "100+ businesses supported, 18 new jobs, £150,000 in grants.",
+     "link": ("See the programme →", "https://www.impact-torbay.com/")},
+    {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "Impact Tamworth", "photo": None,
+     "funder": "Funded by Tamworth Borough Council through the UK Shared Prosperity Fund.",
+     "did": "An investment readiness programme, ending in Tamworth's first investor pitch day.",
+     "outcome": "12 businesses completed, 7 pitched, and over £750,000 secured, in progress or applied for."},
+    {"id": "east-sussex", "tag": "Business support", "place": "East Sussex", "title": "Create East Sussex", "photo": None,
+     "funder": "Funded by the Sussex and Brighton Strategic Authority and East Sussex County Council.",
+     "did": "Free workshops and one to one mentoring for creative businesses.",
+     "outcome": "36 businesses supported so far, ahead of target.",
      "link": ("See the programme →", "https://create-east-sussex.studiozao.com/")},
-    {"id": "south-london", "tag": "Skills and employment", "place": "South London", "title": "Next Steps Studios",
-     "challenge": "Many recent graduates in South London were unsure what to do next, as entry-level roles shrink.",
-     "did": "A free, three week, in-person programme at Clapham Junction in summer 2026. Teams built and tested ideas on real briefs from Peabody, Unilever and EY Foundation, used AI throughout, and pitched at a live showcase.",
-     "outcome": "13 of 14 graduates completed, and every one left with a digital badge, a reviewed CV and a next steps plan.",
-     "quote": ("The process of defining their brief was also genuinely useful for us at EY Foundation.",
-               "Freya Mumford, Future of Work Strategy, EY Foundation"),
-     "note": "Supported by the South London Partnership and the Mayor of London.",
+    {"id": "south-london", "tag": "Skills and employment", "place": "South London", "title": "Next Steps Studios", "photo": None,
+     "funder": "Funded by the South London Partnership and the Mayor of London.",
+     "did": "Graduates built AI prototypes on live briefs from Peabody, Unilever and EY Foundation.",
+     "outcome": "13 of 14 completed, each with a CV, digital badge and next steps plan.",
      "link": ("See the programme →", "https://nss.studiozao.com")},
-    {"id": "tower-hamlets", "tag": "Community engagement and co-design", "place": "Tower Hamlets", "title": "Community Toilet Scheme",
-     "challenge": "Some older, disabled and less mobile residents avoided their high streets because they could not find a suitable toilet.",
-     "did": "We engaged more than 1,000 residents, businesses and stakeholders through consultation and participatory mapping, then co-designed a scheme with local businesses for Tower Hamlets Council.",
-     "outcome": "The scheme grew from zero to about 120 venues providing 468 toilets, with printed and online maps.",
-     "note": "Delivered by Sara Carter, now Associate Director at Studio Zao.",
-     "hidden": True},  # hidden for now; also re-add its strip button, E1 tile and map dot when unhiding
-    {"id": "slp-retrofit", "tag": "Community engagement and co-design", "place": "South London",
-     "title": "Green retrofit roadmap, South London Partnership",
-     "challenge": "South London partners had no shared view on which retrofit levers to pull first to cut emissions by 2030.",
-     "did": "We facilitated a roundtable of 50+ stakeholders at the University of Roehampton in May 2024, then turned it into a published roadmap.",
-     "outcome": "The Partnership now uses the roadmap to set its retrofit priorities on skills, market demand and innovation.",
-     "quote": ("Studio Zao are quick, responsive and work efficiently which was essential for this piece of work.",
-               "Polly Persechino, Head of Economy, Skills and Employment, South London Partnership")},
-    {"id": "community-led", "tag": "Community engagement and co-design", "place": "Torbay", "title": "Community hackathons, Torbay",
-     "challenge": "Sectors such as watersports and the creative industries were poorly served by traditional business support.",
-     "did": "We ran community hackathons, including a Stand Up Paddleboarding Hack in March 2024 and a Creatives Hack in July 2024 with 40+ creatives.",
-     "outcome": "The paddleboarding community set up a CIC and won the bid to host the SUP World Championships, and the creatives set up a funded, member-led cluster."},
+    {"id": "tower-hamlets", "tag": "Skills and employment", "place": "Tower Hamlets", "title": "Women Mean Business", "photo": None,
+     "funder": "Funded by Tower Hamlets Council.",
+     "did": "Coaching, workshops and peer support for women starting businesses.",
+     "outcome": "179 applications, and 51 of 52 completed.",
+     "note": "Delivered by Sara Carter, now Associate Director at Studio Zao."},
+    {"id": "slp-retrofit", "tag": "Community engagement and co-design", "place": "South London", "title": "South London Retrofit Roadmap", "photo": None,
+     "funder": "Commissioned by the South London Partnership.",
+     "did": "A roundtable of 50+ partners, turned into a published roadmap.",
+     "outcome": "Now guides the Partnership's retrofit priorities.",
+     "link": ("Read the roadmap →", "https://big-knowledge.co.uk/wp-content/uploads/2024/08/South-London-Retrofit-Roadmap_July-2024_Studio-Zao-2.pdf")},
+    {"id": "community-led", "tag": "Community engagement and co-design", "place": "Torbay", "title": "Community hackathons, Torbay", "photo": None,
+     "funder": "Funded by Torbay Council, as part of IMPACT Torbay.",
+     "did": "Hacks with Torbay's paddleboarding and creative communities.",
+     "outcome": "A new paddleboarding CIC, a World Championships bid won, and a funded creative cluster."},
 ]
 
+STRAND_CLASS = {"Business support": "s-biz", "Skills and employment": "s-skills",
+                "Community engagement and co-design": "s-comm"}
 
-# Quotes stay in the WORK data above; set to True to show them on the cards again.
-SHOW_QUOTES = False
+
+def funder_line(text):
+    m = re.match(r"(Funded by|Commissioned by) (.*)", text)
+    if not m:
+        return t(text)
+    return f"<strong>{m.group(1)}</strong> {t(m.group(2))}"
 
 
 def work_card(c):
     hidden = ' data-hidden="true"' if c.get("hidden") else ""
+    if c.get("photo"):
+        media = (f'<div class="card-media"><img src="assets/photos/{c["photo"]}" alt="{html.escape(c["alt"])}" '
+                 f'loading="lazy" width="800" height="500"></div>')
+    else:
+        media = f'<div class="card-media card-block {STRAND_CLASS.get(c["tag"], "")}"><span>{t(c["place"])}</span></div>'
     extra = ""
-    if SHOW_QUOTES and c.get("quote"):
-        q, who = c["quote"]
-        extra += (f'\n    <blockquote class="proof" data-quote><p>“{t(q)}”</p>'
-                  f'<footer>{t(who)}</footer></blockquote>')
     if c.get("note"):
-        extra += f'\n    <p class="supported">{t(c["note"])}</p>'
+        extra += f'\n      <p class="supported">{t(c["note"])}</p>'
     if c.get("link"):
         label, href = c["link"]
-        extra += f'\n    <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">{t(label)}</a>'
+        extra += f'\n      <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">{t(label)}</a>'
     return f"""<article class="work-card reveal" id="{c['id']}" data-strand="{html.escape(c['tag'])}"{hidden}>
-    <p class="tag">{t(c['tag'])}</p>
-    <p class="place">{t(c['place'])}</p>
-    <h3>{t(c['title'])}</h3>
-    <dl>
-      <dt>The challenge</dt><dd>{t(c['challenge'])}</dd>
-      <dt>What we did</dt><dd>{t(c['did'])}</dd>
-      <dt>Outcome</dt><dd>{t(c['outcome'])}</dd>
-    </dl>{extra}
-    <a class="back-top" href="#top">Back to top ↑</a>
+    {media}
+    <div class="card-body">
+      <p class="tag">{t(c['tag'])}</p>
+      <h3>{t(c['title'])}</h3>
+      <p class="funder">{funder_line(c['funder'])}</p>
+      <p class="did">{t(c['did'])}</p>
+      <p class="outcome">{t(c['outcome'])}</p>{extra}
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
   </article>"""
 
 
@@ -240,7 +240,8 @@ PLACES = [
     ("Impact Tamworth", "tamworth"),
     ("Create East Sussex", "east-sussex"),
     ("Next Steps Studios", "south-london"),
-    ("Green retrofit roadmap", "slp-retrofit"),
+    ("Women Mean Business", "tower-hamlets"),
+    ("South London Retrofit Roadmap", "slp-retrofit"),
     ("Community hackathons", "community-led"),
 ]
 
@@ -258,17 +259,32 @@ POSTCODES = [
     ("TQ1", "Torbay", "torbay"),
     ("TQ5", "Torbay", "torbay"),
     ("B79", "Tamworth", "tamworth"),
-    ("BN7", "East Sussex", "east-sussex"),
-    ("SW11", "South London", "south-london"),
+    ("BN7", "Lewes", "east-sussex"),
+    ("SW11", "Clapham Junction", "south-london"),
+    ("SE1", "Waterloo", "south-london"),
     ("CR0", "South London", "slp-retrofit"),
+    ("KT1", "South London", "slp-retrofit"),
+    ("SW19", "South London", "slp-retrofit"),
+    ("SM1", "South London", "slp-retrofit"),
+    ("E1", "Tower Hamlets", "tower-hamlets"),
+    ("E14", "Canary Wharf", "tower-hamlets"),
+    ("EC2", "City of London", "tower-hamlets"),
+    ("L20", "Sefton", None),     # None = not clickable
+    ("BL1", "Bolton", None),
+    ("LU1", "Luton", None),
 ]
 
 UK_PATH = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk-path.txt")).read()
 
 # Map dots: (label, anchor or None, x, y, label x, label y, text anchor)
 MAP_DOTS = [
+    ("Sefton", None, 156.3, 296.9, 112, 268, "end"),
+    ("Bolton", None, 173.3, 290.6, 190, 280, "start"),
     ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
-    ("South London", "south-london", 241.8, 401.3, 300, 396, "start"),
+    ("Luton", None, 234.3, 379.4, 300, 350, "start"),
+    ("Tower Hamlets", "tower-hamlets", 246.1, 398.2, 300, 376, "start"),
+    ("Clapham Junction", "south-london", 241.8, 401.3, 300, 402, "start"),
+    ("South London boroughs", "slp-retrofit", 244.0, 406.0, 300, 428, "start"),
     ("East Sussex", "east-sussex", 247.3, 431.9, 300, 456, "start"),
     ("Torbay", "torbay", 140.0, 453.5, 154, 474, "start"),
 ]
@@ -277,7 +293,8 @@ MAP_DOTS = [
 def map_dot(i, label, anchor, x, y, lx, ly, ta):
     leader = ""
     if abs(lx - x) > 30:
-        leader = f'<path class="leader" d="M{x} {y} L{lx - 6} {ly - 4}"/>'
+        end_x = lx - 6 if ta == "start" else lx + 6
+        leader = f'<path class="leader" d="M{x} {y} L{end_x} {ly - 4}"/>'
     inner = (f'{leader}<circle class="pulse" cx="{x}" cy="{y}" r="6"/>'
              f'<circle class="dot" cx="{x}" cy="{y}" r="6"/>'
              f'<text x="{lx}" y="{ly}" text-anchor="{ta}">{label}</text>')
@@ -286,7 +303,7 @@ def map_dot(i, label, anchor, x, y, lx, ly, ta):
     return f'<g class="map-dot is-plain" data-i="{i}">{inner}</g>'
 
 
-UK_MAP = (f'<svg class="uk-map" viewBox="-6 0 420 482" role="img" aria-label="Map of the UK showing where we have worked">'
+UK_MAP = (f'<svg class="uk-map" viewBox="-40 0 560 482" role="img" aria-label="Map of the UK showing where we have worked">'
           f'<path class="uk" d="{UK_PATH}"/>'
           + "".join(map_dot(i, *d) for i, d in enumerate(MAP_DOTS)) + '</svg>')
 
@@ -300,13 +317,50 @@ VENN = """<svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Busines
           <text class="mid" x="200" y="184">Your area</text>
         </svg>"""
 
+# ---- PHOTO BAND: three approved photos (None = placeholder block until approved) ----
+PHOTO_BAND = [None, None, None]   # e.g. ("band-torbay.jpg", "alt text")
+
+# ---- WHO LEADS THIS WORK ----
+LEADS = [
+    {"name": "Chris Baker", "role": "Director, Studio Zao", "photo": None,
+     "bio": "Chris leads Studio Zao's place-based growth work with councils and strategic authorities, including IMPACT Torbay, IMPACT Tamworth, Create East Sussex and Next Steps Studios."},
+    {"name": "Sara Carter", "role": "Associate Director, Studio Zao", "photo": None,
+     "bio": "Sara has more than eight years' experience designing and delivering community engagement, business support and inclusive growth programmes, mainly in Tower Hamlets, supporting more than 1,000 businesses and entrepreneurs."},
+]
+
+
+def band_item(ph):
+    if ph:
+        f, alt = ph
+        return f'<figure><img src="assets/photos/{f}" alt="{html.escape(alt)}" loading="lazy"></figure>'
+    return '<figure class="ph-photo" aria-hidden="true"></figure>'
+
+
+def lead_card(l):
+    if l["photo"]:
+        img = f'<img src="assets/photos/{l["photo"]}" alt="{html.escape(l["name"])}, {html.escape(l["role"])}" loading="lazy">'
+    else:
+        img = '<div class="ph-photo" aria-hidden="true"></div>'
+    return f"""<article class="lead reveal">
+        <div class="lead-photo">{img}</div>
+        <h3>{html.escape(l['name'])}</h3>
+        <p class="lead-role">{html.escape(l['role'])}</p>
+        <p>{html.escape(l['bio'])}</p>
+      </article>"""
+
+
 p = [head("Place-based growth | Studio Zao",
           "We help councils and strategic authorities design and launch business support, skills and community programmes, on the ground and accelerated by AI.", ""),
      header("")]
 
-tiles = "".join(f'<li class="tile t{i}"><a href="#{a}" aria-label="{c}, {n}: see our work">'
-                f'<span class="code">{c}</span><span class="pl">{n}</span></a></li>'
-                for i, (c, n, a) in enumerate(POSTCODES))
+def tile(i, c, n, a):
+    inner = f'<span class="code">{c}</span><span class="pl">{n}</span>'
+    if a:
+        return f'<li class="tile t{i}"><a href="#{a}" aria-label="{c}, {n}: see our work">{inner}</a></li>'
+    return f'<li class="tile t{i} is-plain"><span class="tile-in" role="img" aria-label="{c}, {n}">{inner}</span></li>'
+
+
+tiles = "".join(tile(i, *pc) for i, pc in enumerate(POSTCODES))
 
 p.append(f"""<main id="main">
 <section class="hero">
@@ -329,6 +383,17 @@ p.append(f"""<main id="main">
   </div>
 </section>
 
+<section class="proof-strip" aria-label="Results so far">
+  <div class="wrap">
+    <ul class="proofs">
+      <li class="reveal"><span class="big-num" data-count="100" data-suffix="+">100+</span><span class="pl">businesses supported in Torbay</span></li>
+      <li class="reveal"><span class="big-num" data-count="750000" data-prefix="£" data-suffix="+">£750,000+</span><span class="pl">investment secured, in progress or applied for in Tamworth</span></li>
+      <li class="reveal"><span class="big-num" data-count="13" data-suffix=" of 14">13 of 14</span><span class="pl">graduates completed Next Steps Studios</span></li>
+    </ul>
+    <p class="trusted reveal">Trusted by Torbay Council, Tamworth Borough Council, East Sussex County Council, Tower Hamlets Council and the South London Partnership.</p>
+  </div>
+</section>
+
 <section class="section tint" id="who">
   <div class="wrap split">
     <div class="who-side">
@@ -336,12 +401,27 @@ p.append(f"""<main id="main">
       <div class="map-wrap reveal">{UK_MAP}</div>
     </div>
     <div class="reveal">
-      <p class="big">Studio Zao is an entrepreneurial, delivery-led London studio. We propose what others don't, then we deliver it. We take ideas from first brief to launch, and we stay on the ground until they work. Councils and partners, including the South London Partnership and the Mayor of London, work with us to design and run programmes with local businesses and residents.</p>
+      <p class="big">Studio Zao is an entrepreneurial, delivery-led partner for the UK's public authorities. We propose what others don't, then we deliver it. We take ideas from first brief to launch, and we stay on the ground until they work. From Torbay to Tamworth, councils and strategic authorities work with us to design and run programmes with local businesses and residents.</p>
       <p class="who-line">Place-based growth starts with the place: its businesses, its residents and what they need next.</p>
       <div class="work-in">
         <p class="work-in-label">See our work:</p>
         <ul class="places">{''.join(place_item(n, a) for n, a in PLACES)}</ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="photo-band" aria-label="Photos from our programmes">
+  <div class="band-row">
+    {"".join(band_item(ph) for ph in PHOTO_BAND)}
+  </div>
+</section>
+
+<section class="section tint" id="leads">
+  <div class="wrap">
+    <h2 class="reveal">Who leads this work</h2>
+    <div class="leads">
+      {"".join(lead_card(l) for l in LEADS)}
     </div>
   </div>
 </section>
@@ -444,6 +524,7 @@ p.append(f"""        </ol>
       <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
       <a class="btn btn-ghost-light" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
     </div>
+    <p class="email-line">Or email us at <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
 </section>
 </main>

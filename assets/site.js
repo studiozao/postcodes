@@ -140,3 +140,25 @@ if (!SHOW_QUOTES) {
     if (target && target.classList.contains('work-card')) a.addEventListener('click', function () { apply('all'); });
   });
 })();
+
+/* Expertise strip: numbers count up once when they scroll into view */
+(function () {
+  var nums = document.querySelectorAll('.big-num[data-count]');
+  if (!nums.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function run(el) {
+    var end = +el.getAttribute('data-count'), pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+    var final = el.textContent, t0 = null, dur = 1400;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = pre + v.toLocaleString('en-GB') + suf;
+      if (k < 1) requestAnimationFrame(step); else el.textContent = final;
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  nums.forEach(function (n) { io.observe(n); });
+})();
