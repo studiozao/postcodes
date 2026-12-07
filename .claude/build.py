@@ -261,11 +261,7 @@ POSTCODES = [
     ("B79", "Tamworth", "tamworth"),
     ("BN7", "Lewes", "east-sussex"),
     ("SW11", "Clapham Junction", "south-london"),
-    ("SE1", "Waterloo", "south-london"),
     ("CR0", "South London", "slp-retrofit"),
-    ("KT1", "South London", "slp-retrofit"),
-    ("SW19", "South London", "slp-retrofit"),
-    ("SM1", "South London", "slp-retrofit"),
     ("L20", "Sefton", None),     # None = not clickable
     ("BL1", "Bolton", None),
     ("LU1", "Luton", None),
