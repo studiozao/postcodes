@@ -266,9 +266,6 @@ POSTCODES = [
     ("KT1", "South London", "slp-retrofit"),
     ("SW19", "South London", "slp-retrofit"),
     ("SM1", "South London", "slp-retrofit"),
-    ("E1", "Tower Hamlets", "tower-hamlets"),
-    ("E14", "Canary Wharf", "tower-hamlets"),
-    ("EC2", "City of London", "tower-hamlets"),
     ("L20", "Sefton", None),     # None = not clickable
     ("BL1", "Bolton", None),
     ("LU1", "Luton", None),
@@ -282,7 +279,6 @@ MAP_DOTS = [
     ("Bolton", None, 173.3, 290.6, 190, 280, "start"),
     ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
     ("Luton", None, 234.3, 379.4, 300, 350, "start"),
-    ("Tower Hamlets", "tower-hamlets", 246.1, 398.2, 300, 376, "start"),
     ("Clapham Junction", "south-london", 241.8, 401.3, 300, 402, "start"),
     ("South London boroughs", "slp-retrofit", 244.0, 406.0, 300, 428, "start"),
     ("East Sussex", "east-sussex", 247.3, 431.9, 300, 456, "start"),
