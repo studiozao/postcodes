@@ -591,7 +591,8 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 
 /* Hero: optional faded background photo (decorative, set HERO_BG in the build script) */
 .hero.has-bg {
-  background-image: linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.75)), var(--hero-bg);
+  /* 75% white over the people at the bottom, stronger towards the top so the red text passes WCAG AA */
+  background-image: linear-gradient(to bottom, #fff 0%, #fff 24%, rgba(255,255,255,.9) 46%, rgba(255,255,255,.75) 76%), var(--hero-bg);
   background-size: cover; background-position: center bottom; background-repeat: no-repeat;
 }
 @media (max-width: 700px) { .hero.has-bg { background-position: 50% 100%; } }

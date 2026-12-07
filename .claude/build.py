@@ -34,7 +34,7 @@ LATER_CONNECTS = {
 SUBSCRIBE_URL = "https://docs.google.com/forms/d/1c-7ZxMgOO0tVIf17uW0Oh1f76wyphYaiqWkgw2KnU10/viewform"
 
 # ---- HERO BACKGROUND: faded photo behind the hero (file in assets/photos/, None = plain white) ----
-HERO_BG = None
+HERO_BG = "hero-torbay-pitch.jpg"
 
 # ---- HERO LINKS ----
 # Chris's 30-minute Calendly: the one constant for both "Book a 30-minute call" buttons.
