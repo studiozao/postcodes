@@ -166,7 +166,7 @@ WORK = [
      "funder": "Funded by Torbay Council through the UK Shared Prosperity Fund.",
      "did": "Hackathons, accelerators and seed grants for local businesses, 2023 to 2025.",
      "outcome": "100+ businesses supported, 18 new jobs, £150,000 in grants.",
-     "link": ("See the programme →", "https://www.impact-torbay.com/")},
+     "link": ("See the programme →", "https://www.torbay.gov.uk/news/tda-3055/")},
     {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "Impact Tamworth", "photo": "card-impact-tamworth.jpg", "alt": "A speaker presents at an IMPACT Tamworth presentation workshop",
      "funder": "Funded by Tamworth Borough Council through the UK Shared Prosperity Fund.",
      "did": "An investment readiness programme, ending in Tamworth's first investor pitch day.",
