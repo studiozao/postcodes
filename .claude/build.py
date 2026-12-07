@@ -327,9 +327,9 @@ PHOTO_BAND = [
 # ---- WHO LEADS THIS WORK ----
 LEADS = [
     {"name": "Chris Baker", "role": "Director, Studio Zao", "photo": "lead-chris-baker.jpg",
-     "bio": "Chris leads Studio Zao's place-based growth work with councils and strategic authorities, including IMPACT Torbay, IMPACT Tamworth, Create East Sussex and Next Steps Studios."},
+     "bio": "Chris is a Director at Studio Zao and an innovation specialist who helps organisations turn ideas into real business outcomes. In place-based growth, he leads our work with councils and strategic authorities, from IMPACT Torbay and IMPACT Tamworth to Create East Sussex and Next Steps Studios."},
     {"name": "Sara Carter", "role": "Associate Director, Studio Zao", "photo": "lead-sara-carter.jpg",
-     "bio": "Sara has more than eight years' experience designing and delivering community engagement, business support and inclusive growth programmes, mainly in Tower Hamlets, supporting more than 1,000 businesses and entrepreneurs."},
+     "bio": "Sara is an Associate Director at Studio Zao, with more than eight years in community engagement, business support and inclusive growth, mainly in east London. In place-based growth, she leads our community engagement work, making sure programmes reach the residents and businesses who rarely take part."},
 ]
 
 
