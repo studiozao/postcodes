@@ -591,8 +591,15 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 
 /* Hero: optional faded background photo (decorative, set HERO_BG in the build script) */
 .hero.has-bg {
-  /* 75% white over the people at the bottom, stronger towards the top so the red text passes WCAG AA */
-  background-image: linear-gradient(to bottom, #fff 0%, #fff 24%, rgba(255,255,255,.9) 46%, rgba(255,255,255,.75) 76%), var(--hero-bg);
+  /* White band at the top for the small red line, a lighter wash on the left behind the text,
+     and much less fade on the right behind the tiles. Contrast checked to WCAG AA. */
+  background-image:
+    linear-gradient(to bottom, #fff 0%, #fff 22%, rgba(255,255,255,0) 34%),
+    linear-gradient(to right, rgba(255,255,255,.86) 0%, rgba(255,255,255,.84) 58%, rgba(255,255,255,.35) 74%, rgba(255,255,255,.3) 100%),
+    var(--hero-bg);
   background-size: cover; background-position: center bottom; background-repeat: no-repeat;
 }
-@media (max-width: 700px) { .hero.has-bg { background-position: 50% 100%; } }
+@media (max-width: 1000px) {
+  /* text runs full width on smaller screens: white band at the top, then an even lighter wash */
+  .hero.has-bg { background-image: linear-gradient(to bottom, #fff 0%, #fff 22%, rgba(255,255,255,.84) 34%, rgba(255,255,255,.8) 100%), var(--hero-bg); background-position: 50% 100%; }
+}
