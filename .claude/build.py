@@ -300,7 +300,7 @@ def map_dot(i, label, anchor, x, y, lx, ly, ta):
              f'<text x="{lx}" y="{ly}" text-anchor="{ta}">{label}</text>')
     if anchor:
         return f'<a class="map-dot" data-i="{i}" href="#{anchor}" aria-label="{label}: see the case study">{inner}</a>'
-    return f'<g class="map-dot is-plain" data-i="{i}">{inner}</g>'
+    return f'<g class="map-dot is-plain" data-i="{i}" role="img" aria-label="{label}">{inner}</g>'
 
 
 UK_MAP = (f'<svg class="uk-map" viewBox="-40 0 560 482" role="img" aria-label="Map of the UK showing where we have worked">'
