@@ -186,7 +186,7 @@ WORK = [
      "did": "Coaching, workshops and peer support for women starting businesses.",
      "outcome": "179 applications, and 51 of 52 completed.",
      "note": "Delivered by Sara Carter, now Associate Director at Studio Zao."},
-    {"id": "slp-retrofit", "tag": "Community engagement and co-design", "place": "South London", "title": "South London: Toward a Roadmap for Retrofit", "photo": None,
+    {"id": "slp-retrofit", "tag": "Community engagement and co-design", "place": "South London", "title": "South London: Toward a Roadmap for Retrofit", "photo": "card-south-london-retrofit.jpg", "alt": "Partners in discussion at round tables during the South London retrofit roundtable",
      "funder": "Commissioned by the South London Partnership.",
      "did": "A roundtable of 50+ partners, turned into a published roadmap.",
      "outcome": "Now guides the Partnership's retrofit priorities.",
