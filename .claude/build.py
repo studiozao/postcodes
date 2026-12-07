@@ -394,7 +394,7 @@ p.append(f"""<main id="main">
       <li class="reveal"><span class="big-num" data-count="750000" data-prefix="£" data-suffix="+">£750,000+</span><span class="pl">investment secured, in progress or applied for in Tamworth</span></li>
       <li class="reveal"><span class="big-num" data-count="93" data-suffix="%">93%</span><span class="pl">graduates completed Next Steps Studios</span></li>
     </ul>
-    <p class="trusted reveal">Trusted by Torbay Council, Tamworth Borough Council, East Sussex County Council, Tower Hamlets Council and the South London Partnership.</p>
+    <p class="trusted reveal">Trusted by Torbay Council, Tamworth Borough Council, East Sussex County Council and the South London Partnership.</p>
   </div>
 </section>
 
