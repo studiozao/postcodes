@@ -166,8 +166,9 @@ STRANDS = [
 # Set "hidden": True to switch a card off without deleting it.
 WORK = [
     # Photo source: https://unsplash.com/photos/white-sailboat-on-sea-under-blue-sky-during-daytime-wxSOBER5Sgc
-    # Photographer: [confirm name from the Unsplash page]. Licence: Unsplash License (free commercial use, no permission needed).
-    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "IMPACT Torbay", "photo": "card-impact-torbay-harbour.jpg", "alt": "A sailboat on the water in front of a harbour town on the Devon coast",
+    # "Torbay Harbour", Torquay, UK. Photographer: Sam Clarke. Published 30 November 2020.
+    # Licence: Unsplash License (https://unsplash.com/license), free commercial use, no permission needed.
+    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "IMPACT Torbay", "photo": "card-impact-torbay-harbour.jpg", "alt": "A sailboat in front of the harbour and town, Torbay",
      "funder": "Funded by Torbay Council through the UK Shared Prosperity Fund.",
      "did": "Hackathons, accelerators and seed grants for local businesses, 2023 to 2025.",
      "outcome": "100+ businesses supported, 18 new jobs, £150,000 in grants.",
