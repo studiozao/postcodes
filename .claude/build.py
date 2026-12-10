@@ -10,7 +10,7 @@ EMAIL = "hello@studiozao.com"
 # ---- BANNER: the one place to change the top-of-page banner ----
 # After 15 December, swap these for the next Connect. Set BANNER_TEXT to ""
 # to hide the banner on every page.
-BANNER_TEXT = "Join us on 15 December for Impact Tamworth: reflections on place-based growth."
+BANNER_TEXT = "Join us on 15 December for IMPACT Tamworth: reflections on place-based growth."
 BANNER_LINK_TEXT = "Register →"
 BANNER_URL = "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections"
 
@@ -21,7 +21,7 @@ NEXT_CONNECT = {
     "when": "12:00 to 13:00 UK time · Online",
     "start": "2026-12-15T12:00:00Z", "end": "2026-12-15T13:00:00Z",
     "title": "Introducing Place-Based Growth: Prosperity in Every Postcode",
-    "blurb": "A fireside chat with Klaudia Wheeldon, Economic Development Officer at Tamworth Borough Council, on Impact Tamworth, and a first look at Place-Based Growth for 2027.",
+    "blurb": "A fireside chat with Klaudia Wheeldon, Economic Development Officer at Tamworth Borough Council, on IMPACT Tamworth, and a first look at Place-Based Growth for 2027.",
     "url": "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections",
     "chip": "Next: 15 December",
 }
@@ -165,20 +165,20 @@ STRANDS = [
 # photo: file in assets/photos/ (None = coloured header block with the place name).
 # Set "hidden": True to switch a card off without deleting it.
 WORK = [
-    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "Impact Torbay", "photo": "card-impact-torbay.jpg", "alt": "A presenter leads an Impact Torbay accelerator session",
+    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "IMPACT Torbay", "photo": "card-impact-torbay.jpg", "alt": "A presenter leads an IMPACT Torbay accelerator session",
      "funder": "Funded by Torbay Council through the UK Shared Prosperity Fund.",
      "did": "Hackathons, accelerators and seed grants for local businesses, 2023 to 2025.",
      "outcome": "100+ businesses supported, 18 new jobs, £150,000 in grants.",
      "link": ("See the programme →", "https://www.torbay.gov.uk/news/tda-3055/")},
-    {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "Impact Tamworth", "photo": "card-impact-tamworth.jpg", "alt": "A speaker presents at an Impact Tamworth presentation workshop",
+    {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "IMPACT Tamworth", "photo": "card-impact-tamworth.jpg", "alt": "A speaker presents at an IMPACT Tamworth presentation workshop",
      "funder": "Funded by Tamworth Borough Council through the UK Shared Prosperity Fund.",
      "did": "An investment readiness programme, ending in Tamworth's first investor pitch day.",
      "outcome": "12 businesses completed, 7 pitched, and over £750,000 secured, in progress or applied for."},
-    {"id": "croydon", "tag": "Business support", "place": "Croydon", "title": "Impact Croydon", "photo": "card-impact-croydon.jpg", "alt": "A participant smiles during an Impact Croydon session at a Croydon library",
+    {"id": "croydon", "tag": "Business support", "place": "Croydon", "title": "IMPACT Croydon", "photo": "card-impact-croydon.jpg", "alt": "A participant smiles during an IMPACT Croydon session at a Croydon library",
      "funder": "Funded by Croydon Council through the UK Shared Prosperity Fund.",
      "did": "Innovation support for Croydon's night-time economy, 2024 to 2025. Bootcamps, one to one Innovation Labs and consultation with more than 20 local hospitality and leisure businesses.",
      "outcome": "37 businesses and 33 potential entrepreneurs supported, 8 jobs created and 16 safeguarded.",
-     "link": ("Visit Impact Croydon →", "https://www.impactcroydon.co.uk/")},
+     "link": ("Visit IMPACT Croydon →", "https://www.impactcroydon.co.uk/")},
     {"id": "east-sussex", "tag": "Business support", "place": "East Sussex", "title": "Create East Sussex", "photo": "card-create-east-sussex.jpg", "alt": "Creative business owners at the Create East Sussex launch Connect",
      "funder": "Funded by the Sussex and Brighton Strategic Authority and East Sussex County Council.",
      "did": "Free workshops and one to one mentoring for creative businesses.",
@@ -200,7 +200,7 @@ WORK = [
      "outcome": "Now guides the Partnership's retrofit priorities.",
      "link": ("Read about the roadmap →", "https://big-knowledge.co.uk/news/new-retrofit-report-set-to-stimulate-further-discussions-on-how-to-deliver-a-net-zero-south-london/")},
     {"id": "community-led", "tag": "Community engagement and co-design", "place": "Torbay", "title": "Community hackathons, Torbay", "photo": "card-torbay-paddleboarding-hack.jpg", "alt": "Residents and business owners at the Torbay paddleboarding hack",
-     "funder": "Funded by Torbay Council, as part of Impact Torbay.",
+     "funder": "Funded by Torbay Council, as part of IMPACT Torbay.",
      "did": "Hacks with Torbay's paddleboarding and creative communities.",
      "outcome": "A new paddleboarding CIC, a World Championships bid won, and a funded creative cluster."},
 ]
@@ -244,9 +244,9 @@ def work_card(c):
 
 # "See our work" strip: one pill per visible case study card.
 PLACES = [
-    ("Impact Torbay", "torbay"),
-    ("Impact Tamworth", "tamworth"),
-    ("Impact Croydon", "croydon"),
+    ("IMPACT Torbay", "torbay"),
+    ("IMPACT Tamworth", "tamworth"),
+    ("IMPACT Croydon", "croydon"),
     ("Create East Sussex", "east-sussex"),
     ("Next Steps Studios", "south-london"),
     ("Women Mean Business", "tower-hamlets"),
@@ -321,7 +321,7 @@ VENN = """<svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Busines
 
 # ---- PHOTO BAND: three approved photos (None = placeholder block until approved) ----
 PHOTO_BAND = [
-    ("band-torbay-workshop.jpg", "Business owners working at round tables during an Impact Torbay workshop"),
+    ("band-torbay-workshop.jpg", "Business owners working at round tables during an IMPACT Torbay workshop"),
     ("band-nss-group.jpg", "Next Steps Studios graduates and partners together after a session"),
     ("band-nss-fireside.jpg", "Next Steps Studios graduates at a fireside chat"),
 ]
@@ -329,7 +329,7 @@ PHOTO_BAND = [
 # ---- WHO LEADS THIS WORK ----
 LEADS = [
     {"name": "Chris Baker", "role": "Director, Studio Zao", "photo": "lead-chris-baker.jpg",
-     "bio": "Chris is a Director at Studio Zao and an innovation specialist who helps organisations turn ideas into real business outcomes. In place-based growth, he leads our work with councils and strategic authorities, from Impact Torbay and Impact Tamworth to Create East Sussex and Next Steps Studios."},
+     "bio": "Chris is a Director at Studio Zao and an innovation specialist who helps organisations turn ideas into real business outcomes. In place-based growth, he leads our work with councils and strategic authorities, from IMPACT Torbay and IMPACT Tamworth to Create East Sussex and Next Steps Studios."},
     {"name": "Sara Carter", "role": "Associate Director, Studio Zao", "photo": "lead-sara-carter.jpg",
      "bio": "Sara is an Associate Director at Studio Zao, with more than eight years in community engagement, business support and inclusive growth, mainly in east London. In place-based growth, she leads our community engagement work, making sure programmes reach the residents and businesses who rarely take part."},
 ]
