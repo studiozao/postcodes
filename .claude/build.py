@@ -174,7 +174,7 @@ WORK = [
      "funder": "Funded by Tamworth Borough Council through the UK Shared Prosperity Fund.",
      "did": "An investment readiness programme, ending in Tamworth's first investor pitch day.",
      "outcome": "12 businesses completed, 7 pitched, and over £750,000 secured, in progress or applied for."},
-    {"id": "croydon", "tag": "Business support", "place": "Croydon", "title": "IMPACT Croydon", "photo": None,
+    {"id": "croydon", "tag": "Business support", "place": "Croydon", "title": "IMPACT Croydon", "photo": "card-impact-croydon.jpg", "alt": "A participant smiles during an IMPACT Croydon session at a Croydon library",
      "funder": "Funded by Croydon Council through the UK Shared Prosperity Fund.",
      "did": "Innovation support for Croydon's night-time economy, 2024 to 2025. Bootcamps, one to one Innovation Labs and consultation with more than 20 local hospitality and leisure businesses.",
      "outcome": "37 businesses and 33 potential entrepreneurs supported, 8 jobs created and 16 safeguarded.",
