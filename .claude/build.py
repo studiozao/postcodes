@@ -260,7 +260,6 @@ def place_item(name, anchor):
 # (postcode district, place shown under it, case study anchor)
 POSTCODES = [
     ("TQ1", "Torbay", "torbay"),
-    ("TQ5", "Torbay", "torbay"),
     ("B79", "Tamworth", "tamworth"),
     ("BN7", "Lewes", "east-sussex"),
     ("SW11", "Clapham Junction", "south-london"),
