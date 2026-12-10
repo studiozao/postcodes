@@ -165,7 +165,9 @@ STRANDS = [
 # photo: file in assets/photos/ (None = coloured header block with the place name).
 # Set "hidden": True to switch a card off without deleting it.
 WORK = [
-    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "IMPACT Torbay", "photo": "card-impact-torbay.jpg", "alt": "A presenter leads an IMPACT Torbay accelerator session",
+    # Photo source: https://unsplash.com/photos/white-sailboat-on-sea-under-blue-sky-during-daytime-wxSOBER5Sgc
+    # Photographer: [confirm name from the Unsplash page]. Licence: Unsplash License (free commercial use, no permission needed).
+    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "IMPACT Torbay", "photo": "card-impact-torbay-harbour.jpg", "alt": "A sailboat on the water in front of a harbour town on the Devon coast",
      "funder": "Funded by Torbay Council through the UK Shared Prosperity Fund.",
      "did": "Hackathons, accelerators and seed grants for local businesses, 2023 to 2025.",
      "outcome": "100+ businesses supported, 18 new jobs, £150,000 in grants.",
