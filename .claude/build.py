@@ -174,6 +174,11 @@ WORK = [
      "funder": "Funded by Tamworth Borough Council through the UK Shared Prosperity Fund.",
      "did": "An investment readiness programme, ending in Tamworth's first investor pitch day.",
      "outcome": "12 businesses completed, 7 pitched, and over £750,000 secured, in progress or applied for."},
+    {"id": "croydon", "tag": "Business support", "place": "Croydon", "title": "IMPACT Croydon", "photo": None,
+     "funder": "Funded by Croydon Council through the UK Shared Prosperity Fund.",
+     "did": "Innovation support for Croydon's night-time economy, 2024 to 2025. Bootcamps, one to one Innovation Labs and consultation with more than 20 local hospitality and leisure businesses.",
+     "outcome": "37 businesses and 33 potential entrepreneurs supported, 8 jobs created and 16 safeguarded.",
+     "link": ("Visit IMPACT Croydon", "https://www.impactcroydon.co.uk/")},
     {"id": "east-sussex", "tag": "Business support", "place": "East Sussex", "title": "Create East Sussex", "photo": "card-create-east-sussex.jpg", "alt": "Creative business owners at the Create East Sussex launch Connect",
      "funder": "Funded by the Sussex and Brighton Strategic Authority and East Sussex County Council.",
      "did": "Free workshops and one to one mentoring for creative businesses.",
@@ -241,6 +246,7 @@ def work_card(c):
 PLACES = [
     ("Impact Torbay", "torbay"),
     ("Impact Tamworth", "tamworth"),
+    ("IMPACT Croydon", "croydon"),
     ("Create East Sussex", "east-sussex"),
     ("Next Steps Studios", "south-london"),
     ("Women Mean Business", "tower-hamlets"),
@@ -263,7 +269,7 @@ POSTCODES = [
     ("B79", "Tamworth", "tamworth"),
     ("BN7", "Lewes", "east-sussex"),
     ("SW11", "Clapham Junction", "south-london"),
-    ("CR0", "South London", "slp-retrofit"),
+    ("CR0", "Croydon", "croydon"),
     ("L20", "Sefton", None),     # None = not clickable
     ("BL1", "Bolton", None),
     ("LU1", "Luton", None),
@@ -278,7 +284,7 @@ MAP_DOTS = [
     ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
     ("Luton", None, 234.3, 379.4, 300, 350, "start"),
     ("Clapham Junction", "south-london", 241.8, 401.3, 300, 402, "start"),
-    ("South London boroughs", "slp-retrofit", 244.0, 406.0, 300, 428, "start"),
+    ("Croydon", "croydon", 244.0, 406.0, 300, 428, "start"),
     ("East Sussex", "east-sussex", 247.3, 431.9, 300, 456, "start"),
     ("Torbay", "torbay", 140.0, 453.5, 154, 474, "start"),
 ]
@@ -388,7 +394,7 @@ p.append(f"""<main id="main">
       <li class="reveal"><span class="big-num" data-count="750000" data-prefix="£" data-suffix="+">£750,000+</span><span class="pl">investment secured, in progress or applied for in Tamworth</span></li>
       <li class="reveal"><span class="big-num" data-count="93" data-suffix="%">93%</span><span class="pl">graduates completed Next Steps Studios</span></li>
     </ul>
-    <p class="trusted reveal">Trusted by Torbay Council, Tamworth Borough Council, East Sussex County Council and the South London Partnership.</p>
+    <p class="trusted reveal">Trusted by Torbay Council, Tamworth Borough Council, Croydon Council, East Sussex County Council and the South London Partnership.</p>
   </div>
 </section>
 
