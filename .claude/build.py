@@ -192,7 +192,9 @@ WORK = [
      "did": "Graduates built AI prototypes on live briefs from Peabody, Unilever and EY Foundation.",
      "outcome": "13 of 14 completed, each with a CV, digital badge and next steps plan.",
      "link": ("See the programme →", "https://nss.studiozao.com")},
-    {"id": "tower-hamlets", "tag": "Skills and Employment", "place": "Tower Hamlets", "title": "Women Mean Business", "photo": None,
+    # Photo source: https://unsplash.com/photos/market-stalls-on-london-street-KG_iv5tOtHs
+    # Photographer: Annie Spratt. Licence: Unsplash License (https://unsplash.com/license), free commercial use, no permission needed.
+    {"id": "tower-hamlets", "tag": "Skills and Employment", "place": "Tower Hamlets", "title": "Women Mean Business", "photo": "card-women-mean-business.jpg", "alt": "Shoppers browsing market stalls on a London street.",
      "funder": "Commissioned by Tower Hamlets Council.",
      "did": "Coaching, workshops and peer support for women starting businesses.",
      "outcome": "179 applications, and 51 of 52 completed.",
