@@ -603,7 +603,10 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
   /* text runs full width on smaller screens: white band at the top, then an even lighter wash */
   .hero.has-bg { background-image: linear-gradient(to bottom, #fff 0%, #fff 22%, rgba(255,255,255,.84) 34%, rgba(255,255,255,.8) 100%), var(--hero-bg); background-position: 50% 100%; }
 }
-/* "Showing work in X · Show all" note when a postcode or map pin filters the cards */
-.place-filter { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; padding: 10px 16px; background: var(--white); border-left: 3px solid var(--red); width: fit-content; }
-.place-filter[hidden] { display: none; }
-.pf-clear { font: 700 .875rem var(--body); color: var(--red); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/* Postcode tile or map pin click: briefly outline every case study for that place */
+.work-card.is-highlight { animation: card-glow 1.3s ease-in-out 2; }
+@keyframes card-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(228,37,68,0); }
+  50% { box-shadow: 0 0 0 3px #e42544, 0 0 28px 6px rgba(228,37,68,.45); }
+}
+@media (prefers-reduced-motion: reduce) { .work-card.is-highlight { animation: none; box-shadow: 0 0 0 3px #e42544; } }

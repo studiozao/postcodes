@@ -120,43 +120,36 @@ if (!SHOW_QUOTES) {
   });
 })();
 
-/* Our work: filter cards by strand and by place.
-   Postcode tiles and map pins show every card for their place. A link to one card clears both filters. */
+/* Our work: filter cards by strand. Any link to a card clears the filter so it is never hidden.
+   Postcode tiles and map pins scroll to their place's first case study and briefly highlight every card for that place. */
 (function () {
   var buttons = document.querySelectorAll('.filter');
   var cards = document.querySelectorAll('.work-card[data-strand]');
-  var chip = document.querySelector('.place-filter');
   if (!buttons.length) return;
-  var state = { strand: 'all', place: null };
-  function render() {
+  function apply(f) {
     buttons.forEach(function (b) {
-      var on = b.getAttribute('data-filter') === state.strand;
+      var on = b.getAttribute('data-filter') === f;
       b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     cards.forEach(function (c) {
-      var okStrand = state.strand === 'all' || c.getAttribute('data-strand') === state.strand;
-      var okPlace = !state.place || c.getAttribute('data-place') === state.place;
-      c.classList.toggle('is-filtered', !(okStrand && okPlace));
+      c.classList.toggle('is-filtered', f !== 'all' && c.getAttribute('data-strand') !== f);
     });
-    if (chip) {
-      chip.hidden = !state.place;
-      if (state.place) chip.querySelector('.pf-name').textContent = state.place;
-    }
   }
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () { state.strand = b.getAttribute('data-filter'); render(); });
-  });
-  if (chip) chip.querySelector('.pf-clear').addEventListener('click', function () { state.place = null; render(); });
-  document.querySelectorAll('a[data-place]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      state.place = a.getAttribute('data-place'); state.strand = 'all'; render();
-      document.querySelectorAll('.work-card.reveal').forEach(function (c) { c.classList.add('in'); });
-    });
-  });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); }); });
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     var h = a.getAttribute('href');
     var target = h.length > 1 ? document.querySelector(h) : null;
-    if (target && target.classList.contains('work-card')) a.addEventListener('click', function () { state = { strand: 'all', place: null }; render(); });
+    if (!target || !target.classList.contains('work-card')) return;
+    a.addEventListener('click', function () {
+      apply('all');
+      var place = a.getAttribute('data-place');
+      if (!place) return;
+      cards.forEach(function (c) {
+        if (c.getAttribute('data-place') !== place) return;
+        c.classList.add('in', 'is-highlight');
+        setTimeout(function () { c.classList.remove('is-highlight'); }, 2700);
+      });
+    });
   });
 })();
 

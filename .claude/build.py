@@ -210,6 +210,11 @@ WORK = [
 
 # card id -> place, so postcode tiles and map pins can show every card for a place
 CARD_PLACE = {c["id"]: c["place"] for c in WORK}
+# first visible card for each place: tiles and map pins scroll there
+PLACE_FIRST = {}
+for _c in WORK:
+    if not _c.get("hidden"):
+        PLACE_FIRST.setdefault(_c["place"], _c["id"])
 
 STRAND_CLASS = {"Business Support": "s-biz", "Skills and Employment": "s-skills",
                 "Strategy, Community and Capability": "s-comm"}
@@ -308,7 +313,7 @@ def map_dot(i, label, anchor, x, y, lx, ly, ta):
              f'<text x="{lx}" y="{ly}" text-anchor="{ta}">{label}</text>')
     if anchor:
         place = CARD_PLACE[anchor]
-        return f'<a class="map-dot" data-i="{i}" href="#work" data-place="{place}" aria-label="{label}: see our work in {place}">{inner}</a>'
+        return f'<a class="map-dot" data-i="{i}" href="#{PLACE_FIRST[place]}" data-place="{place}" aria-label="{label}: see our work in {place}">{inner}</a>'
     return f'<g class="map-dot is-plain" data-i="{i}" role="img" aria-label="{label}">{inner}</g>'
 
 
@@ -370,7 +375,7 @@ def tile(i, c, n, a):
     inner = f'<span class="code">{c}</span><span class="pl">{n}</span>'
     if a:
         place = CARD_PLACE[a]
-        return f'<li class="tile t{i}"><a href="#work" data-place="{place}" aria-label="{c}, {n}: see our work in {place}">{inner}</a></li>'
+        return f'<li class="tile t{i}"><a href="#{PLACE_FIRST[place]}" data-place="{place}" aria-label="{c}, {n}: see our work in {place}">{inner}</a></li>'
     return f'<li class="tile t{i} is-plain"><span class="tile-in" role="img" aria-label="{c}, {n}">{inner}</span></li>'
 
 
@@ -479,7 +484,6 @@ p.append(f"""        </ol>
       <button type="button" class="filter" data-filter="Skills and Employment" aria-pressed="false">Skills and Employment</button>
       <button type="button" class="filter" data-filter="Strategy, Community and Capability" aria-pressed="false">Strategy, Community and Capability</button>
     </div>
-    <p class="place-filter" hidden><span>Showing work in <strong class="pf-name"></strong></span> <button type="button" class="pf-clear">Show all</button></p>
     <div class="work-grid">
   {"".join(work_card(c) for c in WORK)}
     </div>
