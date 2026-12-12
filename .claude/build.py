@@ -157,7 +157,7 @@ STRANDS = [
      "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses. Growing businesses create jobs for people leaving skills programmes."},
     {"id": "skills", "name": "Skills and employment",
      "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work. Around a quarter of our last cohort want to start ventures of their own."},
-    {"id": "community", "name": "Community engagement and co-design",
+    {"id": "community", "name": "Strategy, Community and Capability",
      "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind. It shows which support people will actually use."},
 ]
 
@@ -197,12 +197,12 @@ WORK = [
      "did": "Coaching, workshops and peer support for women starting businesses.",
      "outcome": "179 applications, and 51 of 52 completed.",
      "note": "Delivered by Sara Carter, now Associate Director at Studio Zao."},
-    {"id": "slp-retrofit", "tag": "Community engagement and co-design", "place": "South London", "title": "South London: Toward a Roadmap for Retrofit", "photo": "card-south-london-retrofit.jpg", "alt": "Partners in discussion at round tables during the South London retrofit roundtable",
+    {"id": "slp-retrofit", "tag": "Strategy, Community and Capability", "place": "South London", "title": "South London: Toward a Roadmap for Retrofit", "photo": "card-south-london-retrofit.jpg", "alt": "Partners in discussion at round tables during the South London retrofit roundtable",
      "funder": "Commissioned by the South London Partnership.",
      "did": "A roundtable of 50+ partners, turned into a published roadmap.",
      "outcome": "Now guides the Partnership's retrofit priorities.",
      "link": ("Read about the roadmap →", "https://big-knowledge.co.uk/news/new-retrofit-report-set-to-stimulate-further-discussions-on-how-to-deliver-a-net-zero-south-london/")},
-    {"id": "community-led", "tag": "Community engagement and co-design", "place": "Torbay", "title": "Community hackathons, Torbay", "photo": "card-torbay-paddleboarding-hack.jpg", "alt": "Residents and business owners at the Torbay paddleboarding hack",
+    {"id": "community-led", "tag": "Strategy, Community and Capability", "place": "Torbay", "title": "Community hackathons, Torbay", "photo": "card-torbay-paddleboarding-hack.jpg", "alt": "Residents and business owners at the Torbay paddleboarding hack",
      "funder": "Commissioned by Torbay Council, as part of IMPACT Torbay.",
      "did": "Hacks with Torbay's paddleboarding and creative communities.",
      "outcome": "A new paddleboarding CIC, a World Championships bid won, and a funded creative cluster."},
@@ -212,7 +212,7 @@ WORK = [
 CARD_PLACE = {c["id"]: c["place"] for c in WORK}
 
 STRAND_CLASS = {"Business support": "s-biz", "Skills and employment": "s-skills",
-                "Community engagement and co-design": "s-comm"}
+                "Strategy, Community and Capability": "s-comm"}
 
 
 def funder_line(text):
@@ -477,7 +477,7 @@ p.append(f"""        </ol>
       <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="filter" data-filter="Business support" aria-pressed="false">Business support</button>
       <button type="button" class="filter" data-filter="Skills and employment" aria-pressed="false">Skills and employment</button>
-      <button type="button" class="filter" data-filter="Community engagement and co-design" aria-pressed="false">Community engagement and co-design</button>
+      <button type="button" class="filter" data-filter="Strategy, Community and Capability" aria-pressed="false">Strategy, Community and Capability</button>
     </div>
     <p class="place-filter" hidden><span>Showing work in <strong class="pf-name"></strong></span> <button type="button" class="pf-clear">Show all</button></p>
     <div class="work-grid">
