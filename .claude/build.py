@@ -153,12 +153,12 @@ def footer():
 
 
 STRANDS = [
-    {"id": "business", "name": "Business support",
+    {"id": "business", "name": "Business Support",
      "intro": "Programmes that help local businesses start, grow and adopt new tools, including practical AI. Support can be built around a sector or a local cluster of businesses. Growing businesses create jobs for people leaving skills programmes."},
-    {"id": "skills", "name": "Skills and employment",
+    {"id": "skills", "name": "Skills and Employment",
      "intro": "Programmes that build entrepreneurial skills and connect people to employers and real work. Around a quarter of our last cohort want to start ventures of their own."},
     {"id": "community", "name": "Strategy, Community and Capability",
-     "intro": "Engagement that brings residents into the design of services, places and plans, and leaves something behind. It shows which support people will actually use."},
+     "intro": "Strategy and co-design that bring residents, businesses and partners into shaping services, places and plans. We build the capability of council teams to keep working this way, and it shows which support people will actually use."},
 ]
 
 # ---- OUR WORK: the case study cards, in page order ----
@@ -168,31 +168,31 @@ WORK = [
     # Photo source: https://unsplash.com/photos/white-sailboat-on-sea-under-blue-sky-during-daytime-wxSOBER5Sgc
     # "Torbay Harbour", Torquay, UK. Photographer: Sam Clarke. Published 30 November 2020.
     # Licence: Unsplash License (https://unsplash.com/license), free commercial use, no permission needed.
-    {"id": "torbay", "tag": "Business support", "place": "Torbay", "title": "IMPACT Torbay", "photo": "card-impact-torbay-harbour.jpg", "alt": "A sailboat in front of the harbour and town, Torbay",
+    {"id": "torbay", "tag": "Business Support", "place": "Torbay", "title": "IMPACT Torbay", "photo": "card-impact-torbay-harbour.jpg", "alt": "A sailboat in front of the harbour and town, Torbay",
      "funder": "Commissioned by Torbay Council through the UK Shared Prosperity Fund.",
      "did": "Hackathons, accelerators and seed grants for local businesses, 2023 to 2025.",
      "outcome": "100+ businesses supported, 18 new jobs, £150,000 in grants.",
      "link": ("See the programme →", "https://www.torbay.gov.uk/news/tda-3055/")},
-    {"id": "tamworth", "tag": "Business support", "place": "Tamworth", "title": "IMPACT Tamworth", "photo": "card-impact-tamworth.jpg", "alt": "A speaker presents at an IMPACT Tamworth presentation workshop",
+    {"id": "tamworth", "tag": "Business Support", "place": "Tamworth", "title": "IMPACT Tamworth", "photo": "card-impact-tamworth.jpg", "alt": "A speaker presents at an IMPACT Tamworth presentation workshop",
      "funder": "Commissioned by Tamworth Borough Council through the UK Shared Prosperity Fund.",
      "did": "An investment readiness programme, ending in Tamworth's first investor pitch day.",
      "outcome": "12 businesses completed, 7 pitched, and over £750,000 secured, in progress or applied for."},
-    {"id": "croydon", "tag": "Business support", "place": "Croydon", "title": "IMPACT Croydon", "photo": "card-impact-croydon.jpg", "alt": "A participant smiles during an IMPACT Croydon session at a Croydon library",
+    {"id": "croydon", "tag": "Business Support", "place": "Croydon", "title": "IMPACT Croydon", "photo": "card-impact-croydon.jpg", "alt": "A participant smiles during an IMPACT Croydon session at a Croydon library",
      "funder": "Commissioned by Croydon Council through the UK Shared Prosperity Fund.",
      "did": "Innovation support for Croydon's night-time economy, 2024 to 2025. Bootcamps, one to one Innovation Labs and consultation with more than 20 local hospitality and leisure businesses.",
      "outcome": "37 businesses and 33 potential entrepreneurs supported, 8 jobs created and 16 safeguarded.",
      "link": ("Visit IMPACT Croydon →", "https://www.impactcroydon.co.uk/")},
-    {"id": "east-sussex", "tag": "Business support", "place": "East Sussex", "title": "Create East Sussex", "photo": "card-create-east-sussex.jpg", "alt": "Creative business owners at the Create East Sussex launch Connect",
+    {"id": "east-sussex", "tag": "Business Support", "place": "East Sussex", "title": "Create East Sussex", "photo": "card-create-east-sussex.jpg", "alt": "Creative business owners at the Create East Sussex launch Connect",
      "funder": "Commissioned by the Sussex and Brighton Strategic Authority and East Sussex County Council.",
      "did": "Free workshops and one to one mentoring for creative businesses.",
      "outcome": "36 businesses supported so far, ahead of target.",
      "link": ("See the programme →", "https://create-east-sussex.studiozao.com/")},
-    {"id": "south-london", "tag": "Skills and employment", "place": "South London", "title": "Next Steps Studios", "photo": "card-next-steps-studios.jpg", "alt": "Graduates in a Next Steps Studios session",
+    {"id": "south-london", "tag": "Skills and Employment", "place": "South London", "title": "Next Steps Studios", "photo": "card-next-steps-studios.jpg", "alt": "Graduates in a Next Steps Studios session",
      "funder": "Commissioned by the South London Partnership and the Mayor of London.",
      "did": "Graduates built AI prototypes on live briefs from Peabody, Unilever and EY Foundation.",
      "outcome": "13 of 14 completed, each with a CV, digital badge and next steps plan.",
      "link": ("See the programme →", "https://nss.studiozao.com")},
-    {"id": "tower-hamlets", "tag": "Skills and employment", "place": "Tower Hamlets", "title": "Women Mean Business", "photo": None,
+    {"id": "tower-hamlets", "tag": "Skills and Employment", "place": "Tower Hamlets", "title": "Women Mean Business", "photo": None,
      "funder": "Commissioned by Tower Hamlets Council.",
      "did": "Coaching, workshops and peer support for women starting businesses.",
      "outcome": "179 applications, and 51 of 52 completed.",
@@ -211,7 +211,7 @@ WORK = [
 # card id -> place, so postcode tiles and map pins can show every card for a place
 CARD_PLACE = {c["id"]: c["place"] for c in WORK}
 
-STRAND_CLASS = {"Business support": "s-biz", "Skills and employment": "s-skills",
+STRAND_CLASS = {"Business Support": "s-biz", "Skills and Employment": "s-skills",
                 "Strategy, Community and Capability": "s-comm"}
 
 
@@ -316,7 +316,7 @@ UK_MAP = (f'<svg class="uk-map" viewBox="-40 0 560 482" role="img" aria-label="M
           f'<path class="uk" d="{UK_PATH}"/>'
           + "".join(map_dot(i, *d) for i, d in enumerate(MAP_DOTS)) + '</svg>')
 
-VENN = """<svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Business support, skills and community engagement overlap in your area">
+VENN = """<svg class="venn" viewBox="0 0 400 380" role="img" aria-label="Business Support, Skills and Employment, and Strategy, Community and Capability overlap in your area">
           <circle class="c c1" data-s="1" cx="140" cy="140" r="112"/>
           <circle class="c c2" data-s="2" cx="260" cy="140" r="112"/>
           <circle class="c c3" data-s="3" cx="200" cy="244" r="112"/>
@@ -384,7 +384,7 @@ p.append(f"""<main id="main">
     <div class="hero-body">
       <div class="hero-copy">
         <h1 class="hero-sub">What could growth look like <span class="accent">in your area?</span></h1>
-        <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design business support, skills and community engagement together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
+        <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design Business Support, Skills and Employment, and Strategy, Community and Capability together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
         <p class="tagline">Prosperity in every postcode.</p>
         <a class="connect-chip" href="#connects" data-end="{NEXT_CONNECT['end']}"><span class="live" aria-hidden="true"></span>Connects<span class="chip-next"> · {NEXT_CONNECT['chip']}</span><span class="chip-arrow" aria-hidden="true">↓</span></a>
         <div class="actions">
@@ -444,7 +444,7 @@ p.append(f"""<main id="main">
   <div class="wrap">
     <p class="label reveal">How we work</p>
     <h2 class="reveal">Residents see one place. So do we.</h2>
-    <p class="section-intro reveal">Councils often fund business support, skills and community engagement separately. Residents experience them as one place, so we design each strand to strengthen the others.</p>
+    <p class="section-intro reveal">Councils often fund Business Support, Skills and Employment, and Strategy, Community and Capability separately. Residents experience them as one place, so we design each strand to strengthen the others.</p>
     <div class="offer">
       <div class="venn-wrap reveal">
         {VENN}
@@ -472,11 +472,11 @@ p.append(f"""        </ol>
   <div class="wrap">
     <p class="label reveal">Our work</p>
     <h2 class="reveal">Where we've delivered growth so far</h2>
-    <p class="section-intro reveal">Business support, skills and community engagement work best together. Here is some of what we have delivered across the UK.</p>
+    <p class="section-intro reveal">Business Support, Skills and Employment, and Strategy, Community and Capability work best together. Here is some of what we have delivered across the UK.</p>
     <div class="filters reveal" role="group" aria-label="Filter case studies">
       <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="filter" data-filter="Business support" aria-pressed="false">Business support</button>
-      <button type="button" class="filter" data-filter="Skills and employment" aria-pressed="false">Skills and employment</button>
+      <button type="button" class="filter" data-filter="Business Support" aria-pressed="false">Business Support</button>
+      <button type="button" class="filter" data-filter="Skills and Employment" aria-pressed="false">Skills and Employment</button>
       <button type="button" class="filter" data-filter="Strategy, Community and Capability" aria-pressed="false">Strategy, Community and Capability</button>
     </div>
     <p class="place-filter" hidden><span>Showing work in <strong class="pf-name"></strong></span> <button type="button" class="pf-clear">Show all</button></p>
