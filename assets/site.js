@@ -147,7 +147,7 @@ if (!SHOW_QUOTES) {
       cards.forEach(function (c) {
         if (c.getAttribute('data-place') !== place) return;
         c.classList.add('in', 'is-highlight');
-        setTimeout(function () { c.classList.remove('is-highlight'); }, 2700);
+        setTimeout(function () { c.classList.remove('is-highlight'); }, 2000);
       });
     });
   });

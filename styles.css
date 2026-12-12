@@ -604,9 +604,5 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
   .hero.has-bg { background-image: linear-gradient(to bottom, #fff 0%, #fff 22%, rgba(255,255,255,.84) 34%, rgba(255,255,255,.8) 100%), var(--hero-bg); background-position: 50% 100%; }
 }
 /* Postcode tile or map pin click: briefly outline every case study for that place */
-.work-card.is-highlight { animation: card-glow 1.3s ease-in-out 2; }
-@keyframes card-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(228,37,68,0); }
-  50% { box-shadow: 0 0 0 3px #e42544, 0 0 28px 6px rgba(228,37,68,.45); }
-}
-@media (prefers-reduced-motion: reduce) { .work-card.is-highlight { animation: none; box-shadow: 0 0 0 3px #e42544; } }
+.work-card { transition: box-shadow .4s ease, transform .3s var(--ease-out); }
+.work-card.is-highlight { box-shadow: 0 0 0 2px var(--red); }
