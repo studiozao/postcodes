@@ -208,6 +208,9 @@ WORK = [
      "outcome": "A new paddleboarding CIC, a World Championships bid won, and a funded creative cluster."},
 ]
 
+# card id -> place, so postcode tiles and map pins can show every card for a place
+CARD_PLACE = {c["id"]: c["place"] for c in WORK}
+
 STRAND_CLASS = {"Business support": "s-biz", "Skills and employment": "s-skills",
                 "Community engagement and co-design": "s-comm"}
 
@@ -232,7 +235,7 @@ def work_card(c):
     if c.get("link"):
         label, href = c["link"]
         extra += f'\n      <a class="ext" href="{href}" target="_blank" rel="noopener noreferrer">{t(label)}</a>'
-    return f"""<article class="work-card reveal" id="{c['id']}" data-strand="{html.escape(c['tag'])}"{hidden}>
+    return f"""<article class="work-card reveal" id="{c['id']}" data-strand="{html.escape(c['tag'])}" data-place="{html.escape(c['place'])}"{hidden}>
     {media}
     <div class="card-body">
       <p class="tag">{t(c['tag'])}</p>
@@ -271,7 +274,7 @@ POSTCODES = [
     ("TQ1", "Torbay", "torbay"),
     ("B79", "Tamworth", "tamworth"),
     ("BN7", "Lewes", "east-sussex"),
-    ("SW11", "Clapham Junction", "south-london"),
+    ("SW11", "South London", "south-london"),
     ("CR0", "Croydon", "croydon"),
     ("E14", "Tower Hamlets", "tower-hamlets"),
     ("L20", "Sefton", None),     # None = not clickable
@@ -288,7 +291,7 @@ MAP_DOTS = [
     ("Tamworth", "tamworth", 195.7, 340.2, 210, 344, "start"),
     ("Luton", None, 234.3, 379.4, 300, 350, "start"),
     ("Tower Hamlets", "tower-hamlets", 246.1, 398.2, 300, 375, "start"),
-    ("Clapham Junction", "south-london", 241.8, 401.3, 300, 402, "start"),
+    ("South London", "south-london", 241.8, 401.3, 300, 402, "start"),
     ("Croydon", "croydon", 244.0, 406.0, 300, 428, "start"),
     ("East Sussex", "east-sussex", 247.3, 431.9, 300, 456, "start"),
     ("Torbay", "torbay", 140.0, 453.5, 154, 474, "start"),
@@ -304,7 +307,8 @@ def map_dot(i, label, anchor, x, y, lx, ly, ta):
              f'<circle class="dot" cx="{x}" cy="{y}" r="6"/>'
              f'<text x="{lx}" y="{ly}" text-anchor="{ta}">{label}</text>')
     if anchor:
-        return f'<a class="map-dot" data-i="{i}" href="#{anchor}" aria-label="{label}: see the case study">{inner}</a>'
+        place = CARD_PLACE[anchor]
+        return f'<a class="map-dot" data-i="{i}" href="#work" data-place="{place}" aria-label="{label}: see our work in {place}">{inner}</a>'
     return f'<g class="map-dot is-plain" data-i="{i}" role="img" aria-label="{label}">{inner}</g>'
 
 
@@ -365,7 +369,8 @@ p = [head("Place-based growth | Studio Zao",
 def tile(i, c, n, a):
     inner = f'<span class="code">{c}</span><span class="pl">{n}</span>'
     if a:
-        return f'<li class="tile t{i}"><a href="#{a}" aria-label="{c}, {n}: see our work">{inner}</a></li>'
+        place = CARD_PLACE[a]
+        return f'<li class="tile t{i}"><a href="#work" data-place="{place}" aria-label="{c}, {n}: see our work in {place}">{inner}</a></li>'
     return f'<li class="tile t{i} is-plain"><span class="tile-in" role="img" aria-label="{c}, {n}">{inner}</span></li>'
 
 
@@ -474,6 +479,7 @@ p.append(f"""        </ol>
       <button type="button" class="filter" data-filter="Skills and employment" aria-pressed="false">Skills and employment</button>
       <button type="button" class="filter" data-filter="Community engagement and co-design" aria-pressed="false">Community engagement and co-design</button>
     </div>
+    <p class="place-filter" hidden><span>Showing work in <strong class="pf-name"></strong></span> <button type="button" class="pf-clear">Show all</button></p>
     <div class="work-grid">
   {"".join(work_card(c) for c in WORK)}
     </div>
