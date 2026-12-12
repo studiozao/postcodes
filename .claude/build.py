@@ -274,7 +274,7 @@ POSTCODES = [
     ("TQ1", "Torbay", "torbay"),
     ("B79", "Tamworth", "tamworth"),
     ("BN7", "East Sussex", "east-sussex"),
-    ("SW11", "Wandsworth", "south-london"),
+    ("SW11", "South London", "south-london"),
     ("CR0", "Croydon", "croydon"),
     ("E14", "Tower Hamlets", "tower-hamlets"),
     ("L20", "Sefton", None),     # None = not clickable
