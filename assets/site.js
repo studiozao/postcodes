@@ -142,10 +142,10 @@ if (!SHOW_QUOTES) {
     if (!target || !target.classList.contains('work-card')) return;
     a.addEventListener('click', function () {
       apply('all');
+      /* Postcodes and pins highlight every card for their place; other links (the "See our work" buttons) highlight just their card. */
       var place = a.getAttribute('data-place');
-      if (!place) return;
       cards.forEach(function (c) {
-        if (c.getAttribute('data-place') !== place) return;
+        if (place ? c.getAttribute('data-place') !== place : c !== target) return;
         c.classList.add('in', 'is-highlight');
         setTimeout(function () { c.classList.remove('is-highlight'); }, 2000);
       });
