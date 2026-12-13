@@ -37,7 +37,7 @@ SUBSCRIBE_URL = "https://docs.google.com/forms/d/1c-7ZxMgOO0tVIf17uW0Oh1f76wyphY
 HERO_BG = "hero-torbay-pitch.jpg"
 
 # ---- HERO LINKS ----
-# Chris's 60-minute Calendly: the one constant for both "Book a 60-minute call" buttons.
+# Chris's Calendly: the one constant for both "Book a conversation" buttons.
 # "#" until the link is sent; it does nothing when clicked until then.
 CHRIS_CALENDLY_URL = "https://calendly.com/chris-studio-zao/call"
 EVENT_URL = BANNER_URL
@@ -399,7 +399,7 @@ p.append(f"""<main id="main">
         <p class="tagline">Prosperity in every postcode.</p>
         <a class="connect-chip" href="#connects" data-end="{NEXT_CONNECT['end']}"><span class="live" aria-hidden="true"></span>Connects<span class="chip-next"> · {NEXT_CONNECT['chip']}</span><span class="chip-arrow" aria-hidden="true">↓</span></a>
         <div class="actions">
-          <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 60-minute call</a>
+          <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a conversation</a>
           <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
         </div>
       </div>
@@ -546,7 +546,7 @@ p.append(f"""        </ol>
     <h2>Let's talk about your area</h2>
     <p class="lede">Tell us what you want to change in your area. We'll tell you honestly whether we can help, and what has worked elsewhere.</p>
     <div class="actions">
-      <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 60-minute call</a>
+      <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a conversation</a>
       <a class="btn btn-ghost-light" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
     </div>
     <p class="email-line">Or email us at <a href="mailto:{EMAIL}">{EMAIL}</a></p>
