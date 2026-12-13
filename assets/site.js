@@ -175,7 +175,7 @@ if (!SHOW_QUOTES) {
   nums.forEach(function (n) { io.observe(n); });
 })();
 
-/* Placeholder buttons (href="#", e.g. "Book a 30-minute call" until the Calendly link is added):
+/* Placeholder buttons (href="#", e.g. "Book a call" until the Calendly link is added):
    stop them jumping to the top of the page. */
 (function () {
   document.querySelectorAll('a.btn[href="#"]').forEach(function (a) {

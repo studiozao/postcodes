@@ -566,6 +566,7 @@ h1.hero-sub { margin-top: 28px; max-width: none; font-size: clamp(1.6rem, 3.2vw,
 .lead h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
 .lead-role { margin: 4px 0 12px; font-weight: 700; color: var(--red); font-size: .9375rem; }
 .lead p:last-child { margin: 0; }
+.lead .lead-link { margin-top: 18px; padding: 10px 18px; font-size: .9375rem; }
 
 /* ===== Case study cards: media on top, then body ===== */
 .work-card { padding: 0; gap: 0; overflow: hidden; }

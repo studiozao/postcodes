@@ -37,9 +37,9 @@ SUBSCRIBE_URL = "https://docs.google.com/forms/d/1c-7ZxMgOO0tVIf17uW0Oh1f76wyphY
 HERO_BG = "hero-torbay-pitch.jpg"
 
 # ---- HERO LINKS ----
-# Chris's 30-minute Calendly: the one constant for both "Book a 30-minute call" buttons.
+# Chris's 60-minute Calendly: the one constant for both "Book a 60-minute call" buttons.
 # "#" until the link is sent; it does nothing when clicked until then.
-CHRIS_CALENDLY_URL = "#"
+CHRIS_CALENDLY_URL = "https://calendly.com/chris-studio-zao/call"
 EVENT_URL = BANNER_URL
 
 
@@ -343,6 +343,7 @@ PHOTO_BAND = [
 # ---- WHO LEADS THIS WORK ----
 LEADS = [
     {"name": "Chris Baker", "role": "Director, Studio Zao", "photo": "lead-chris-baker.jpg",
+     "linkedin": "https://www.linkedin.com/in/chris-baker-b7ab5484/",
      "bio": "Chris is a Director at Studio Zao and an innovation specialist who helps organisations turn ideas into real business outcomes. In place-based growth, he leads our work with councils and strategic authorities, from IMPACT Torbay and IMPACT Tamworth to Create East Sussex and Next Steps Studios."},
     {"name": "Sara Carter", "role": "Associate Director, Studio Zao", "photo": "lead-sara-carter.jpg",
      "bio": "Sara is an Associate Director at Studio Zao, with more than eight years in community engagement, business support and inclusive growth, mainly in east London. In place-based growth, she leads our community engagement work, making sure programmes reach the residents and businesses who rarely take part."},
@@ -361,11 +362,13 @@ def lead_card(l):
         img = f'<img src="assets/photos/{l["photo"]}" alt="{html.escape(l["name"])}, {html.escape(l["role"])}" loading="lazy">'
     else:
         img = '<div class="ph-photo" aria-hidden="true"></div>'
+    link = (f'\n        <a class="btn btn-ghost btn-small lead-link" href="{l["linkedin"]}" target="_blank" rel="noopener noreferrer" aria-label="{html.escape(l["name"])} on LinkedIn (opens in a new tab)">LinkedIn →</a>'
+            if l.get("linkedin") else "")
     return f"""<article class="lead reveal">
         <div class="lead-photo">{img}</div>
         <h3>{html.escape(l['name'])}</h3>
         <p class="lead-role">{html.escape(l['role'])}</p>
-        <p>{html.escape(l['bio'])}</p>
+        <p>{html.escape(l['bio'])}</p>{link}
       </article>"""
 
 
@@ -395,7 +398,7 @@ p.append(f"""<main id="main">
         <p class="tagline">Prosperity in every postcode.</p>
         <a class="connect-chip" href="#connects" data-end="{NEXT_CONNECT['end']}"><span class="live" aria-hidden="true"></span>Connects<span class="chip-next"> · {NEXT_CONNECT['chip']}</span><span class="chip-arrow" aria-hidden="true">↓</span></a>
         <div class="actions">
-          <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
+          <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 60-minute call</a>
           <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
         </div>
       </div>
@@ -542,7 +545,7 @@ p.append(f"""        </ol>
     <h2>Let's talk about your area</h2>
     <p class="lede">Tell us what you want to change in your area. We'll tell you honestly whether we can help, and what has worked elsewhere.</p>
     <div class="actions">
-      <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 30-minute call</a>
+      <a class="btn btn-light" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a 60-minute call</a>
       <a class="btn btn-ghost-light" href="{CONNECT_INVITE}">Ask for a Connect invite</a>
     </div>
     <p class="email-line">Or email us at <a href="mailto:{EMAIL}">{EMAIL}</a></p>
