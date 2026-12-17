@@ -12,7 +12,10 @@ EMAIL = "hello@studiozao.com"
 # to hide the banner on every page.
 BANNER_TEXT = "Join us in February for IMPACT Tamworth: reflections on place-based growth."
 BANNER_LINK_TEXT = "Register →"
-BANNER_URL = "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections"
+# Registration link for the February Connect: the one place to paste it. "#" = not ready yet
+# (the banner, hero button and ticket Register buttons then do nothing when clicked).
+CONNECT_REGISTER_URL = "#"
+BANNER_URL = CONNECT_REGISTER_URL
 
 # ---- CONNECTS: the one place to update the events section ----
 # Times are UK time. The countdown and the hero "Next" chip switch off by themselves after NEXT_END.
@@ -23,7 +26,7 @@ NEXT_CONNECT = {
     "start": None, "end": None,
     "title": "Introducing Place-Based Growth: Prosperity in Every Postcode",
     "blurb": "A fireside chat with Klaudia Wheeldon, Economic Development Officer at Tamworth Borough Council, on IMPACT Tamworth, and a first look at Place-Based Growth for 2027.",
-    "url": "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections",
+    "url": CONNECT_REGISTER_URL,
     "chip": "Next: February",
     "button": "Join us in February",
 }
@@ -515,7 +518,7 @@ p.append(f"""        </ol>
           <h3>{html.escape(NEXT_CONNECT['title'])}</h3>
           <p class="when">{html.escape(NEXT_CONNECT['when'])}</p>
           <p>{html.escape(NEXT_CONNECT['blurb'])}</p>
-          <a class="btn" href="{NEXT_CONNECT['url']}" target="_blank" rel="noopener noreferrer">Register <span class="nudge" aria-hidden="true">→</span></a>
+          <a class="btn" href="{NEXT_CONNECT['url']}"{ext_attrs(NEXT_CONNECT['url'])}>Register <span class="nudge" aria-hidden="true">→</span></a>
         </div>
       </article>
       <article class="ticket ticket-soon reveal">

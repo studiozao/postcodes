@@ -178,7 +178,7 @@ if (!SHOW_QUOTES) {
 /* Placeholder buttons (href="#", e.g. "Book a call" until the Calendly link is added):
    stop them jumping to the top of the page. */
 (function () {
-  document.querySelectorAll('a.btn[href="#"]').forEach(function (a) {
+  document.querySelectorAll('a[href="#"]').forEach(function (a) {
     a.setAttribute('aria-disabled', 'true');
     a.addEventListener('click', function (e) { e.preventDefault(); });
   });
