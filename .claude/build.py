@@ -8,25 +8,27 @@ CONNECT_INVITE = "mailto:hello@studiozao.com?subject=Connect%20invite"
 EMAIL = "hello@studiozao.com"
 
 # ---- BANNER: the one place to change the top-of-page banner ----
-# After 15 December, swap these for the next Connect. Set BANNER_TEXT to ""
+# Swap these for the next Connect once it has happened. Set BANNER_TEXT to ""
 # to hide the banner on every page.
-BANNER_TEXT = "Join us on 15 December for IMPACT Tamworth: reflections on place-based growth."
+BANNER_TEXT = "Join us in February for IMPACT Tamworth: reflections on place-based growth."
 BANNER_LINK_TEXT = "Register →"
 BANNER_URL = "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections"
 
 # ---- CONNECTS: the one place to update the events section ----
 # Times are UK time. The countdown and the hero "Next" chip switch off by themselves after NEXT_END.
 NEXT_CONNECT = {
-    "day": "15", "month": "Dec", "weekday": "Tue",
-    "when": "12:00 to 13:00 UK time · Online",
-    "start": "2026-12-15T12:00:00Z", "end": "2026-12-15T13:00:00Z",
+    # Postponed from 15 December; set start/end (UTC) once the February date is fixed to turn the countdown back on.
+    "day": "Feb", "month": "Date TBC", "weekday": "2027",
+    "when": "Date to be confirmed · Online",
+    "start": None, "end": None,
     "title": "Introducing Place-Based Growth: Prosperity in Every Postcode",
     "blurb": "A fireside chat with Klaudia Wheeldon, Economic Development Officer at Tamworth Borough Council, on IMPACT Tamworth, and a first look at Place-Based Growth for 2027.",
     "url": "https://calendly.com/studio_zao/place-based-growth-impact-tamworth-reflections",
-    "chip": "Next: 15 December",
+    "chip": "Next: February",
+    "button": "Join us in February",
 }
 LATER_CONNECTS = {
-    "title": "Connects: January to March 2027",
+    "title": "Monthly Connects from February 2027",
     "blurb": "A new monthly series. Dates and topics coming soon.",
 }
 
@@ -397,10 +399,10 @@ p.append(f"""<main id="main">
         <h1 class="hero-sub">What could growth look like <span class="accent">in your area?</span></h1>
         <p class="lede">We help councils and strategic authorities turn local growth plans into programmes that people use. We design Business Support, Skills and Employment, and Strategy, Community and Capability together, because residents experience them as one place. Our team works on the ground, from first brief to launch, and uses AI to move faster. You set the ambition for your area. We'll launch it for you.</p>
         <p class="tagline">Prosperity in every postcode.</p>
-        <a class="connect-chip" href="#connects" data-end="{NEXT_CONNECT['end']}"><span class="live" aria-hidden="true"></span>Connects<span class="chip-next"> · {NEXT_CONNECT['chip']}</span><span class="chip-arrow" aria-hidden="true">↓</span></a>
+        <a class="connect-chip" href="#connects"{f' data-end="{NEXT_CONNECT["end"]}"' if NEXT_CONNECT["end"] else ""}><span class="live" aria-hidden="true"></span>Connects<span class="chip-next"> · {NEXT_CONNECT['chip']}</span><span class="chip-arrow" aria-hidden="true">↓</span></a>
         <div class="actions">
           <a class="btn" href="{CHRIS_CALENDLY_URL}"{ext_attrs(CHRIS_CALENDLY_URL)}>Book a conversation</a>
-          <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>Join us on 15 December</a>
+          <a class="btn btn-ghost" href="{EVENT_URL}"{ext_attrs(EVENT_URL)}>{html.escape(NEXT_CONNECT['button'])}</a>
         </div>
       </div>
       <ul class="tiles" aria-label="Postcodes where we have delivered work">{tiles}</ul>
@@ -502,14 +504,14 @@ p.append(f"""        </ol>
     <h2 class="reveal">Peer-led sessions on local growth</h2>
     <p class="section-intro reveal">Connects are relaxed, peer-led online sessions for people working in economic development, business support and local growth. Share what is working, hear from councils and partners, and connect with others in this space.</p>
     <div class="tickets">
-      <article class="ticket reveal" data-start="{NEXT_CONNECT['start']}" data-end="{NEXT_CONNECT['end']}">
+      <article class="ticket reveal"{f' data-start="{NEXT_CONNECT["start"]}" data-end="{NEXT_CONNECT["end"]}"' if NEXT_CONNECT["start"] else ""}>
         <div class="stub">
           <span class="wd">{NEXT_CONNECT['weekday']}</span>
           <span class="dd">{NEXT_CONNECT['day']}</span>
           <span class="mm">{NEXT_CONNECT['month']}</span>
         </div>
         <div class="tbody">
-          <p class="countdown" hidden><span class="live" aria-hidden="true"></span><span class="cd-text"></span></p>
+          {'<p class="countdown" hidden><span class="live" aria-hidden="true"></span><span class="cd-text"></span></p>' if NEXT_CONNECT["start"] else ""}
           <h3>{html.escape(NEXT_CONNECT['title'])}</h3>
           <p class="when">{html.escape(NEXT_CONNECT['when'])}</p>
           <p>{html.escape(NEXT_CONNECT['blurb'])}</p>
@@ -519,8 +521,8 @@ p.append(f"""        </ol>
       <article class="ticket ticket-soon reveal">
         <div class="stub">
           <span class="wd">2027</span>
-          <span class="dd">Jan</span>
-          <span class="mm">to Mar</span>
+          <span class="dd">Feb</span>
+          <span class="mm">onwards</span>
         </div>
         <div class="tbody">
           <span class="stamp" aria-hidden="true">Coming soon</span>

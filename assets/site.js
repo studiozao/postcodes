@@ -101,7 +101,7 @@ if (!SHOW_QUOTES) {
   var now = new Date();
   var ukDay = function (d) { return d.toLocaleDateString('en-GB', { timeZone: 'Europe/London' }); };
   var chip = document.querySelector('.connect-chip');
-  if (chip && now > new Date(chip.getAttribute('data-end'))) {
+  if (chip && chip.hasAttribute('data-end') && now > new Date(chip.getAttribute('data-end'))) {
     var next = chip.querySelector('.chip-next'); if (next) next.remove();
   }
   document.querySelectorAll('.ticket[data-start]').forEach(function (t) {
